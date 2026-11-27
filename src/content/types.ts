@@ -5,7 +5,6 @@ export type QA = { q: string; a: string };
 
 export type ServiceSlug = "websites" | "ecommerce" | "mobile-apps" | "odoo";
 export type ProjectSlug = "smyl" | "jadeer-organics" | "gg-group";
-export type MockupKind = "fashion" | "organic" | "coach";
 
 export type Service = {
   slug: ServiceSlug;
@@ -29,7 +28,6 @@ export type Project = {
   name: string;
   url: string;
   host: string;
-  kind: MockupKind;
   category: string;
   type: string;
   summary: string;

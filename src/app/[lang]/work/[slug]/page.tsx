@@ -7,7 +7,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { FeatureGrid } from "@/components/sections/WhyUs";
 import { ExternalButton } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { BrowserMockup } from "@/components/ui/ProjectMockup";
+import { PhoneShot, ScrollingBrowser } from "@/components/ui/ProjectMockup";
 import { Reveal } from "@/components/ui/Reveal";
 import { getDictionary, projectSlugs } from "@/content";
 import { isLocale, locales, localePath } from "@/lib/i18n";
@@ -80,7 +80,13 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
           <Reveal>
             <div className="relative">
               <div aria-hidden="true" className="absolute inset-x-[10%] top-[10%] bottom-0 rounded-full bg-brand-500/20 blur-[100px]" />
-              <BrowserMockup kind={project.kind} host={project.host} className="relative w-full" />
+              <ScrollingBrowser slug={project.slug} name={project.name} host={project.host} className="relative w-full" />
+              <div className="absolute -end-4 -bottom-10 w-[20%] max-w-[220px] max-sm:hidden lg:-end-10">
+                <PhoneShot slug={project.slug} name={project.name} />
+              </div>
+            </div>
+            <div className="mx-auto mt-8 w-[62%] max-w-[300px] sm:hidden">
+              <PhoneShot slug={project.slug} name={project.name} />
             </div>
             <p className="mt-4 text-center text-xs text-silver-400">{dict.common.previewNote}</p>
           </Reveal>

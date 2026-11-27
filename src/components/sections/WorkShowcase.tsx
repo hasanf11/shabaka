@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import GlareHover from "@/components/reactbits/GlareHover";
-import { BrowserMockup } from "@/components/ui/ProjectMockup";
+import { BrowserMockup, PhoneShot } from "@/components/ui/ProjectMockup";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Dictionary } from "@/content";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -29,9 +29,12 @@ export function WorkShowcase({ locale, dict, limit }: { locale: Locale; dict: Di
                     glareOpacity={0.25}
                     className="w-full transition-transform duration-700 ease-out-expo group-hover:-translate-y-1"
                   >
-                    <BrowserMockup kind={project.kind} host={project.host} className="w-full" />
+                    <BrowserMockup slug={project.slug} name={project.name} host={project.host} className="w-full" />
                   </GlareHover>
                 </Link>
+                <div className="pointer-events-none absolute -end-3 -bottom-6 w-[22%] max-w-[150px] transition-transform duration-700 ease-out-expo group-hover:-translate-y-2 max-sm:hidden">
+                  <PhoneShot slug={project.slug} name={project.name} />
+                </div>
               </div>
               <div className="relative flex flex-col items-start lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
