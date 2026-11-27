@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/sections/PageSkeleton";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
@@ -27,7 +29,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   return pageMetadata({ locale: lang, path: `/work/${slug}`, title: `${project.name}: ${project.type}`, description: project.metaDescription, type: "article" });
 }
 
-export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/[lang]/work/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ProjectContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">, "params">) {
   const { locale, dict } = await resolveLocale(params);
   const { slug } = await params;
   const index = dict.projects.findIndex((p) => p.slug === slug);

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/sections/PageSkeleton";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
@@ -33,7 +35,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   return pageMetadata({ locale: lang, path: `/services/${slug}`, title: service.metaTitle, description: service.metaDescription });
 }
 
-export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
+export default function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ServiceContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug]">, "params">) {
   const { locale, dict } = await resolveLocale(params);
   const { slug } = await params;
   const service = dict.services.find((s) => s.slug === slug);
