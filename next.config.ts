@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The SMYL store was renamed ARZ: keep old links to its case study working.
+  async redirects() {
+    return [
+      { source: "/work/smyl", destination: "/en/work/arz", permanent: true },
+      { source: "/:lang(en|ar)/work/smyl", destination: "/:lang/work/arz", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -4,7 +4,7 @@ export type Item = { title: string; text: string; icon?: IconName };
 export type QA = { q: string; a: string };
 
 export type ServiceSlug = "websites" | "ecommerce" | "mobile-apps" | "odoo";
-export type ProjectSlug = "smyl" | "jadeer-organics" | "gg-group";
+export type ProjectSlug = "arz" | "jadeer-organics" | "gg-group";
 
 export type Service = {
   slug: ServiceSlug;

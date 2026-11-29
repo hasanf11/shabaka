@@ -381,25 +381,25 @@ export const en: Dictionary = {
   },
   workPage: {
     metaTitle: "Our Work: Websites and Online Stores",
-    metaDescription: "Live websites and e-commerce stores designed and developed by Shabaka: the SMYL clothing store, the Ja'deer Organics food store and the Global Golden Group executive education website.",
+    metaDescription: "Live websites and e-commerce stores designed and developed by Shabaka: the ARZ clothing store, the Ja'deer Organics food store and the Global Golden Group executive education website.",
     eyebrow: "Our work",
     title: "Projects that are live and selling",
     subtitle: "Every project is designed from scratch, built with modern technology, and made to work perfectly on phones.",
   },
   projects: [
     {
-      slug: "smyl",
-      name: "SMYL",
+      slug: "arz",
+      name: "ARZ",
       url: "https://smyl.vercel.app",
       host: "smyl.vercel.app",
       category: "E-commerce",
       type: "Clothing brand online store",
-      summary: "A bold, minimal online store for SMYL, a Lebanese clothing brand of everyday hoodies and T-shirts. Wear a Smile.",
-      metaDescription: "SMYL online store designed and developed by Shabaka: a minimal streetwear store for hoodies and T-shirts with guest checkout, cash on delivery across Lebanon and a full admin dashboard.",
+      summary: "A bold, minimal online store for ARZ, a Lebanese clothing brand of everyday hoodies and T-shirts. Wear Your Roots.",
+      metaDescription: "ARZ online store designed and developed by Shabaka: a minimal streetwear store for hoodies and T-shirts with guest checkout, cash on delivery across Lebanon and a full admin dashboard.",
       challenge:
-        "SMYL needed a real online store with a strong personality, not just an Instagram page. It had to feel as bold as the brand, work perfectly on phones, and make ordering simple for customers all over Lebanon.",
+        "ARZ needed a real online store with a strong personality, not just an Instagram page. It had to feel as bold as the brand, work perfectly on phones, and make ordering simple for customers all over Lebanon.",
       solution:
-        "We built a black and white store with big confident typography and the smiling logo as the hero. Customers can order without an account, pay cash on delivery and follow their order with a private link. Behind it, the team manages products, sizes, stock and orders from an admin dashboard.",
+        "We built a black and white store with big confident typography and the cedar logo as the hero. Customers can order without an account, pay cash on delivery and follow their order with a private link. Behind it, the team manages products, sizes, stock and orders from an admin dashboard.",
       highlights: ["Bold minimal design", "Guest checkout", "Cash on delivery across Lebanon", "Admin dashboard"],
       features: [
         { icon: "shirt", title: "Collections and sizes", text: "Hoodies and T-shirts organized in collections, with sizes and stock for every piece." },
