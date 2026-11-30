@@ -49,7 +49,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <div aria-hidden="true" className="absolute inset-0 grid-bg opacity-40 mask-radial" />
             <div className="relative mx-auto aspect-square w-full max-w-xs">
               <div aria-hidden="true" className="absolute inset-[15%] rounded-full bg-brand-500/30 blur-[60px]" />
-              <Image src="/brand/globe.webp" alt="" fill sizes="320px" className="object-contain mix-blend-screen [mask-image:radial-gradient(closest-side,#000_82%,transparent)]" />
+              <Image src="/brand/globe.webp" alt="" fill sizes="320px" className="object-contain" />
             </div>
             <div className="relative mt-6 text-center text-2xl sm:text-3xl">
               <Wordmark />
