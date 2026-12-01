@@ -1,10 +1,10 @@
 export const site = {
   name: "Shabaka",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://shabaka.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://shabaka-lb.com").replace(/\/$/, ""),
   phoneDisplay: "+961 81 604 737",
   phoneE164: "+96181604737",
   whatsapp: "96181604737",
-  email: "shabaka.lb@gmail.com",
+  email: "info@shabaka-lb.com",
   instagram: "https://www.instagram.com/shabaka.lb/",
   instagramHandle: "@shabaka.lb",
   country: "LB",

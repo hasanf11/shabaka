@@ -528,7 +528,7 @@ export const en: Dictionary = {
   },
   contact: {
     metaTitle: "Contact Us",
-    metaDescription: "Start your website, online store, mobile app or Odoo project. Message Shabaka on WhatsApp at +961 81 604 737 or email shabaka.lb@gmail.com.",
+    metaDescription: "Start your website, online store, mobile app or Odoo project. Message Shabaka on WhatsApp at +961 81 604 737 or email info@shabaka-lb.com.",
     eyebrow: "Contact",
     title: "Let us build something great together",
     subtitle: "Tell us about your business and what you need. We reply fast with a free plan and a clear price.",
@@ -647,8 +647,8 @@ export const en: Dictionary = {
       { heading: "Cookies", body: ["We use a small preference cookie to remember your language. We do not use advertising cookies."] },
       { heading: "Third party services", body: ["When you choose to contact us through WhatsApp or email, your message is handled by those services under their own privacy policies."] },
       { heading: "Security", body: ["This website uses HTTPS encryption and modern security protections. We keep the information you send us private and secure."] },
-      { heading: "Your rights", body: ["You can ask us at any time to see, correct or delete the information you have shared with us. Just email shabaka.lb@gmail.com."] },
-      { heading: "Contact", body: ["For any privacy question, email shabaka.lb@gmail.com or message +961 81 604 737."] },
+      { heading: "Your rights", body: ["You can ask us at any time to see, correct or delete the information you have shared with us. Just email info@shabaka-lb.com."] },
+      { heading: "Contact", body: ["For any privacy question, email info@shabaka-lb.com or message +961 81 604 737."] },
     ],
   },
   terms: {
@@ -663,7 +663,7 @@ export const en: Dictionary = {
       { heading: "Client content", body: ["Clients are responsible for the rights to texts, images and logos they provide for their project."] },
       { heading: "Website content", body: ["All content on this website, including design, text and graphics, belongs to Shabaka and may not be copied without permission. Project names and brands shown belong to their owners."] },
       { heading: "Limitation of liability", body: ["We work hard to keep this website accurate and available, but it is provided as is. Shabaka is not liable for indirect damages from using this website."] },
-      { heading: "Contact", body: ["Questions about these terms? Email shabaka.lb@gmail.com."] },
+      { heading: "Contact", body: ["Questions about these terms? Email info@shabaka-lb.com."] },
     ],
   },
   notFound: {
