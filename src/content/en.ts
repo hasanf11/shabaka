@@ -381,7 +381,7 @@ export const en: Dictionary = {
   },
   workPage: {
     metaTitle: "Our Work: Websites and Online Stores",
-    metaDescription: "Live websites and e-commerce stores designed and developed by Shabaka: the ARZ clothing store, the Ja'deer Organics food store and the Global Golden Group executive education website.",
+    metaDescription: "Live websites and e-commerce stores designed and developed by Shabaka: the ARZ clothing store, the Ja'deer Organics food store, the Global Golden Group executive education website and the Chaletna chalet booking platform.",
     eyebrow: "Our work",
     title: "Projects that are live and selling",
     subtitle: "Every project is designed from scratch, built with modern technology, and made to work perfectly on phones.",
@@ -390,8 +390,8 @@ export const en: Dictionary = {
     {
       slug: "arz",
       name: "ARZ",
-      url: "https://smyl.vercel.app",
-      host: "smyl.vercel.app",
+      url: "https://arz-lb.vercel.app",
+      host: "arz-lb.vercel.app",
       category: "E-commerce",
       type: "Clothing brand online store",
       summary: "A bold, minimal online store for ARZ, a Lebanese clothing brand of everyday hoodies and T-shirts. Wear Your Roots.",
@@ -452,6 +452,28 @@ export const en: Dictionary = {
         { icon: "languages", title: "Two languages", text: "Arabic and English, so the message reaches the whole region." },
       ],
       stack: ["React", "Vite", "Three.js", "Responsive design"],
+    },
+    {
+      slug: "chaletna",
+      name: "Chaletna",
+      url: "https://chalet-lb.vercel.app",
+      host: "chalet-lb.vercel.app",
+      category: "Web platform",
+      type: "Chalet booking platform",
+      summary: "A bilingual booking platform for chalets across Lebanon: guests find chalets on a map, check availability and request a booking in minutes, and hosts manage everything from their phone.",
+      metaDescription: "Chaletna designed and developed by Shabaka: a bilingual Arabic and English chalet booking platform for Lebanon with a map search, availability calendars, Whish, OMT and cash payments, and dashboards for hosts and admins.",
+      challenge:
+        "Booking a chalet in Lebanon meant scrolling Instagram pages and sending the same WhatsApp message to ten hosts. Chaletna needed one trusted place to find real chalets, see prices and free dates, and book without online card payments, in Arabic and English.",
+      solution:
+        "We built a full platform: a map to search by area, chalet pages with photos, amenities and live availability, and a simple booking flow with overnight or day use. Guests pay hosts directly with Whish, OMT or cash. Hosts get a panel for listings, calendars and booking requests, and the team approves listings from an admin dashboard.",
+      highlights: ["Map search", "Live availability", "Whish, OMT and cash", "Host and admin panels"],
+      features: [
+        { icon: "compass", title: "Search on the map", text: "Chalets shown with their prices on a map, with filters for pools, day use, guests and dates." },
+        { icon: "calendar", title: "Availability and booking", text: "Calendars show free and booked dates. Guests request a stay or a day use and follow it with a booking code." },
+        { icon: "dashboard", title: "Host and admin panels", text: "Hosts manage photos, prices, calendars and requests from their phone. The team reviews every listing." },
+        { icon: "languages", title: "Made for Lebanon", text: "Arabic and English, local payment methods, and details like 24/7 electricity and hot water." },
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Turso", "Leaflet", "Tailwind CSS", "Vercel"],
     },
   ],
   projectPage: {
