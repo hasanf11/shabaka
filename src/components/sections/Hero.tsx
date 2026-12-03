@@ -119,7 +119,7 @@ function HeroGlobe() {
       </div>
       <div className="absolute inset-[6%] animate-float">
         <Image
-          src="/brand/globe-dark.webp"
+          src="/brand/globe-web.webp"
           alt=""
           fill
           preload
