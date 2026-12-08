@@ -47,6 +47,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Let the dev server be opened from other devices on the local network
+  // (e.g. http://192.168.x.x:3000), not only from localhost. Dev only.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
