@@ -157,9 +157,17 @@ export type Dictionary = {
       title: string;
       subtitle: string;
       stages: { label: string; title: string; text: string }[];
-      chips: string[];
+      scoreTitle: string;
+      scores: string[];
+      mockBrand: string;
+      mockNav: string[];
       mockHeadline: string;
+      mockSub: string;
       mockCta: string;
+      mockSecondary: string;
+      mockRating: string;
+      mockChart: string;
+      mockCards: string[];
       url: string;
       live: string;
       scroll: string;
