@@ -16,7 +16,7 @@ export function Wordmark({ className = "", style }: { className?: string; style?
   return (
     <span
       dir="ltr"
-      className={`relative inline-flex items-baseline font-brand leading-none whitespace-nowrap text-[#e9eef5] [filter:drop-shadow(0_1px_0_rgb(0_0_0/0.45))_drop-shadow(0_0_14px_rgb(94_192_255/0.18))] ${className}`}
+      className={`relative inline-flex items-baseline font-brand leading-none whitespace-nowrap text-[#e9eef5] ${className}`}
       style={style}
     >
       <span className="sr-only">Shabaka</span>

@@ -38,23 +38,22 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <section className="pb-20 md:pb-28">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">{a.storyTitle}</h2>
+            <h2 className="font-display text-3xl font-medium text-white sm:text-4xl">{a.storyTitle}</h2>
             <div className="mt-6 flex flex-col gap-5 text-base leading-relaxed text-silver-300 sm:text-lg">
               {a.story.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="relative overflow-hidden rounded-[28px] border border-brand-200/15 bg-[radial-gradient(100%_100%_at_50%_0%,#143060,#071630)] p-8 sm:p-12">
+          <Reveal delay={0.1} className="relative overflow-hidden rounded-[28px] border border-white/10 bg-ink-850 p-8 sm:p-12">
             <div aria-hidden="true" className="absolute inset-0 grid-bg opacity-40 mask-radial" />
             <div className="relative mx-auto aspect-square w-full max-w-xs">
-              <div aria-hidden="true" className="absolute inset-[15%] rounded-full bg-brand-500/30 blur-[60px]" />
               <Image src="/brand/globe.webp" alt="" fill sizes="320px" className="object-contain mix-blend-screen [mask-image:radial-gradient(closest-side,#000_82%,transparent)]" />
             </div>
             <div className="relative mt-6 text-center text-2xl sm:text-3xl">
               <Wordmark />
             </div>
-            <h3 className="relative mt-8 font-display text-xl font-semibold text-white">{a.nameTitle}</h3>
+            <h3 className="relative mt-8 font-display text-xl font-medium text-white">{a.nameTitle}</h3>
             <p className="relative mt-3 leading-relaxed text-silver-300">{a.nameText}</p>
           </Reveal>
         </div>
@@ -72,7 +71,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <section className="section">
         <div className="container-x">
           <Reveal className="glass mx-auto max-w-4xl rounded-[28px] p-8 sm:p-12">
-            <h2 className="font-display text-2xl font-semibold text-white sm:text-3xl">{a.promiseTitle}</h2>
+            <h2 className="font-display text-2xl font-medium text-white sm:text-3xl">{a.promiseTitle}</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {a.promises.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-silver-100">

@@ -89,7 +89,6 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
         <div className="container-x">
           <Reveal>
             <div className="relative">
-              <div aria-hidden="true" className="absolute inset-x-[10%] top-[10%] bottom-0 rounded-full bg-brand-500/20 blur-[100px]" />
               <ScrollingBrowser slug={project.slug} name={project.name} host={project.host} className="relative w-full" />
               <div className="absolute -end-4 -bottom-10 w-[20%] max-w-[220px] max-sm:hidden lg:-end-10">
                 <PhoneShot slug={project.slug} name={project.name} />
@@ -104,7 +103,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
           <dl className="mt-12 grid overflow-hidden rounded-3xl border border-brand-200/10 sm:grid-cols-3">
             {facts.map((fact, i) => (
               <div key={fact.label} className={`p-6 ${i > 0 ? "border-t border-brand-200/10 sm:border-t-0 sm:border-s" : ""}`}>
-                <dt className="text-xs tracking-wide text-silver-400 uppercase rtl:normal-case">{fact.label}</dt>
+                <dt className="text-sm text-silver-400">{fact.label}</dt>
                 <dd className="mt-2 font-medium text-white">
                   {fact.href ? (
                     <a href={fact.href} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-flex items-center gap-1 text-brand-300 hover:text-white">
@@ -125,12 +124,12 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
         <div className="container-x grid gap-4 lg:grid-cols-2">
           <Reveal className="glass rounded-3xl p-7 sm:p-10">
             <span className="font-brand text-sm text-brand-300" dir="ltr">01</span>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">{labels.challenge}</h2>
+            <h2 className="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">{labels.challenge}</h2>
             <p className="mt-4 leading-relaxed text-silver-300">{project.challenge}</p>
           </Reveal>
           <Reveal delay={0.08} className="glass rounded-3xl p-7 sm:p-10">
             <span className="font-brand text-sm text-brand-300" dir="ltr">02</span>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">{labels.solution}</h2>
+            <h2 className="mt-3 font-display text-2xl font-medium text-white sm:text-3xl">{labels.solution}</h2>
             <p className="mt-4 leading-relaxed text-silver-300">{project.solution}</p>
           </Reveal>
         </div>
@@ -138,11 +137,11 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
 
       <section className="section pt-0!">
         <div className="container-x">
-          <h2 className="font-display text-3xl font-semibold text-white">{labels.features}</h2>
+          <h2 className="font-display text-3xl font-medium text-white">{labels.features}</h2>
           <div className="mt-8">
             <FeatureGrid items={project.features} />
           </div>
-          <h2 className="mt-16 font-display text-2xl font-semibold text-white">{labels.stack}</h2>
+          <h2 className="mt-16 font-display text-2xl font-medium text-white">{labels.stack}</h2>
           <ul className="mt-6 flex flex-wrap gap-2" dir="ltr">
             {project.stack.map((tech) => (
               <li key={tech} className="rounded-full border border-brand-200/15 bg-ink-850/60 px-4 py-2 text-sm text-silver-100">
@@ -161,7 +160,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
           >
             <span>
               <span className="text-sm text-silver-400">{labels.next}</span>
-              <span className="mt-1 block font-display text-3xl font-semibold text-white">{next.name}</span>
+              <span className="mt-1 block font-display text-3xl font-medium text-white">{next.name}</span>
               <span className="mt-1 block text-sm text-silver-300">{next.type}</span>
             </span>
             <span className="inline-flex size-14 items-center justify-center self-end rounded-full border border-brand-200/20 text-white transition-colors group-hover:bg-brand-500 sm:self-auto">

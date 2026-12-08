@@ -16,7 +16,7 @@ export function StoreFeatures({ groups }: { groups: FeatureGroup[] }) {
                 <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#2fa9f5,#1270bb)] text-white shadow-[0_12px_30px_-10px_rgb(47_169_245/0.8)]">
                   <Icon name={group.icon} className="size-6" strokeWidth={1.7} />
                 </span>
-                <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">{group.title}</h3>
+                <h3 className="font-display text-2xl font-medium text-white sm:text-3xl">{group.title}</h3>
               </div>
               <p className="mt-4 text-silver-300">{group.text}</p>
             </Reveal>

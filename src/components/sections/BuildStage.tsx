@@ -87,7 +87,7 @@ function BuildStageInner({ t, rtl, reduce }: { t: BuildText; rtl: boolean; reduc
             <Eyebrow>{t.eyebrow}</Eyebrow>
             <h2
               id="build-title"
-              className="mt-4 font-display text-2xl leading-[1.1] font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.5rem] rtl:leading-[1.35] rtl:tracking-normal"
+              className="mt-4 font-display text-2xl leading-[1.1] font-medium tracking-tight text-white sm:text-4xl lg:text-[2.5rem] rtl:leading-[1.35] rtl:tracking-normal"
             >
               {t.title}
             </h2>

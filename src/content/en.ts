@@ -64,7 +64,7 @@ export const en: Dictionary = {
       eyebrow: "Web design and development studio",
       titleLead: "We build websites",
       titleAccent: "that sell",
-      titleTail: "for your business.",
+      titleTail: "for your business",
       rotating: ["Online stores", "Company websites", "Mobile apps", "Odoo systems"],
       subtitle:
         "Modern, fast and beautiful websites and online stores, made with the latest technology. You get more customers. You control everything from one simple dashboard.",
@@ -78,7 +78,7 @@ export const en: Dictionary = {
       { value: 2, suffix: "", label: "Languages: Arabic and English" },
       { value: 90, suffix: "+", label: "Target speed score on Google" },
     ],
-    stackTitle: "Built with the same technology used by the biggest brands",
+    stackTitle: "The tools we build with",
     build: {
       eyebrow: "Watch it come together",
       title: "From a blank page to a live website",
@@ -105,12 +105,12 @@ export const en: Dictionary = {
     },
     services: {
       eyebrow: "What we do",
-      title: "Everything your business needs online",
+      title: "Websites, online stores, apps and Odoo, from one team",
       subtitle: "From your first website to a full online store, a mobile app or a complete business system. One team, one partner.",
     },
     spotlight: {
       eyebrow: "Our specialty",
-      title: "Online stores that look premium and sell every day",
+      title: "Online stores you run from your phone",
       subtitle:
         "We design e-commerce websites that are minimal, modern and easy to buy from. Your customers enjoy shopping. You manage products, orders and sales in minutes.",
       bullets: [
@@ -135,10 +135,10 @@ export const en: Dictionary = {
     },
     why: {
       eyebrow: "Why Shabaka",
-      title: "Made to impress. Built to perform.",
-      subtitle: "Clients trust what looks professional. We make sure your website looks the best and works even better.",
+      title: "Fast, bilingual and easy to update",
+      subtitle: "Every site we build loads fast, works on phones, speaks Arabic and English, and lets you change it yourself.",
       items: [
-        { icon: "rocket", title: "Latest technology", text: "Built with Next.js and React, the same tools behind many of the world's biggest brands. Modern, stable and ready for the future." },
+        { icon: "rocket", title: "Latest technology", text: "Built with Next.js and React, so your site stays fast, secure and easy to extend for years." },
         { icon: "zap", title: "Very fast", text: "Pages open in a blink. Fast websites keep visitors longer and turn more of them into customers." },
         { icon: "phone", title: "Perfect on phones", text: "Most of your customers come from their phone. We design for the phone first, then for bigger screens." },
         { icon: "search", title: "Found on Google", text: "Clean code, smart titles and descriptions, sitemaps and rich results. Everything Google needs to show you." },
@@ -155,7 +155,7 @@ export const en: Dictionary = {
     },
     faq: { eyebrow: "Questions", title: "Quick answers", more: "See all questions" },
     cta: {
-      title: "Ready to grow your business online?",
+      title: "Tell us what your business needs",
       text: "Tell us about your idea. We reply fast with a free plan and a clear price.",
       primary: "Start on WhatsApp",
       secondary: "Send us a message",
@@ -168,21 +168,21 @@ export const en: Dictionary = {
     eyebrow: "Services",
     title: "One partner for everything digital",
     subtitle:
-      "We focus on what brings you results: websites and online stores that look premium, load fast and turn visitors into customers.",
+      "We focus on what brings you results: websites and online stores that look professional, load fast and turn visitors into customers.",
   },
   services: [
     {
       slug: "websites",
       icon: "monitor",
       name: "Website Design and Development",
-      short: "Custom websites that look premium, load fast and bring you clients.",
+      short: "Custom websites that look professional, load fast and bring you clients.",
       tagline: "Your best salesperson, working 24 hours a day.",
       metaTitle: "Website Design and Development",
       metaDescription:
         "Custom, modern and fast websites for companies, brands, coaches and professionals. Designed to win trust and bring clients. Arabic and English, SEO ready, easy to edit.",
       heroTitle: "A website that makes people trust you in seconds",
       heroText:
-        "People decide in a few seconds if they trust a business. We design and build websites that look premium, explain what you do clearly, and push visitors to call, message or buy.",
+        "People decide in a few seconds if they trust a business. We design and build websites that look professional, explain what you do clearly, and push visitors to call, message or buy.",
       tags: ["Custom design", "Mobile first", "SEO ready", "Arabic and English"],
       features: [
         { icon: "palette", title: "Unique design", text: "Designed for your brand only. No copy paste templates. Colors, fonts and style that match who you are." },
@@ -221,7 +221,7 @@ export const en: Dictionary = {
       metaTitle: "E-commerce Website Development",
       metaDescription:
         "Modern, minimal online stores with fast checkout, cash on delivery and card payments, plus an easy admin dashboard: products, inventory, orders, sales reports, Excel import and export, customers and mailing list.",
-      heroTitle: "Online stores that look premium and sell every day",
+      heroTitle: "Online stores you run from your phone",
       heroText:
         "We build e-commerce websites that are beautiful, fast and very easy to buy from. Behind it, you get a simple admin panel to manage products, stock, orders, customers and sales from your phone or computer.",
       tags: ["Admin dashboard", "Excel import and export", "Fast checkout", "Inventory", "Mailing list"],

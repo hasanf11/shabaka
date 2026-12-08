@@ -130,8 +130,8 @@ function HeaderView({ locale, labels, pathname }: Props & { pathname: string | n
                       {active ? (
                         <motion.span
                           layoutId="nav-pill"
-                          className="absolute inset-0 -z-10 rounded-full bg-brand-400/15 shadow-[inset_0_0_0_1px_rgb(94_192_255/0.25)]"
-                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                         />
                       ) : null}
                       {link.label}

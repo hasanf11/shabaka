@@ -3,7 +3,6 @@ export function PageSkeleton() {
   return (
     <section aria-busy="true" className="relative isolate overflow-hidden pt-[var(--header-h)]">
       <div aria-hidden="true" className="absolute inset-0 -z-10 grid-bg opacity-60 mask-fade-b" />
-      <div aria-hidden="true" className="absolute -top-40 left-1/2 -z-10 h-[30rem] w-[56rem] max-w-[150vw] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[110px]" />
       <div className="container-x animate-pulse pt-10 pb-20 sm:pt-14">
         <div className="h-4 w-48 rounded-full bg-ink-700/70" />
         <div className="mt-12 h-7 w-40 rounded-full bg-ink-700/60" />

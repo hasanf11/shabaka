@@ -21,20 +21,20 @@ export function HeroThreads({ className = "", intensity = 1 }: { className?: str
         colors={["#1270bb", "#2fa9f5", "#48e3fa", "#96d6ff"]}
         coreColor="#e8f6ff"
         threadCount={mobile ? 5 : 7}
-        speed={0.12}
+        speed={0.06}
         frequency={4}
         spread={mobile ? 0.26 : 0.2}
         taper={0.9}
         position={mobile ? 0.78 : 0.6}
         angle={mobile ? -12 : -8}
         glow={0.01 * intensity}
-        brightness={0.3 * intensity}
+        brightness={0.2 * intensity}
         thickness={0.75}
-        opacity={mobile ? 0.55 : 0.85}
+        opacity={mobile ? 0.35 : 0.5}
         depth={0.4}
-        pulses={0.6}
+        pulses={0}
         grain={0.03}
-        mouseInteraction={!mobile}
+        mouseInteraction={false}
         pulseOnClick={false}
         dpr={mobile ? 1.25 : 1.75}
       />

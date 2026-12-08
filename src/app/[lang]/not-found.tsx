@@ -13,8 +13,8 @@ export default async function NotFound() {
     <section className="relative flex min-h-[80dvh] items-center overflow-hidden pt-[var(--header-h)]">
       <div aria-hidden="true" className="absolute inset-0 grid-bg mask-radial opacity-60" />
       <div className="container-x relative flex flex-col items-center py-24 text-center">
-        <p className="font-brand text-7xl text-silver sm:text-9xl" dir="ltr">404</p>
-        <h1 className="mt-6 font-display text-3xl font-semibold text-white sm:text-4xl">{dict.notFound.title}</h1>
+        <p className="font-brand text-7xl text-silver-200 sm:text-9xl" dir="ltr">404</p>
+        <h1 className="mt-6 font-display text-3xl font-medium text-white sm:text-4xl">{dict.notFound.title}</h1>
         <p className="mt-4 max-w-md text-silver-300">{dict.notFound.text}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <LinkButton href={localePath(locale)} size="lg">

@@ -129,7 +129,7 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
       <section className="section">
         <div className="container-x grid gap-4 lg:grid-cols-2">
           <Reveal className="glass rounded-3xl p-7 sm:p-10">
-            <h2 className="font-display text-2xl font-semibold text-white">{dict.common.included}</h2>
+            <h2 className="font-display text-2xl font-medium text-white">{dict.common.included}</h2>
             <ul className="mt-6 flex flex-col gap-3.5">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-silver-100">
@@ -142,7 +142,7 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
             </ul>
           </Reveal>
           <Reveal delay={0.08} className="glass rounded-3xl p-7 sm:p-10">
-            <h2 className="font-display text-2xl font-semibold text-white">{dict.common.idealFor}</h2>
+            <h2 className="font-display text-2xl font-medium text-white">{dict.common.idealFor}</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {service.idealFor.map((item) => (
                 <li key={item} className="rounded-2xl border border-brand-200/10 bg-ink-900/50 px-4 py-3.5 text-sm text-silver-100">
@@ -187,7 +187,7 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
 
       <section className="pb-8">
         <div className="container-x">
-          <h2 className="font-display text-xl font-semibold text-white">{dict.common.allServices}</h2>
+          <h2 className="font-display text-xl font-medium text-white">{dict.common.allServices}</h2>
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
             {others.map((other) => (
               <li key={other.slug}>

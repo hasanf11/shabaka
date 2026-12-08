@@ -13,7 +13,7 @@ export function LegalPage({ doc, crumbs }: { doc: LegalDoc; crumbs: Crumb[] }) {
           <div className="flex flex-col gap-10">
             {doc.sections.map((section) => (
               <div key={section.heading}>
-                <h2 className="font-display text-xl font-semibold text-white sm:text-2xl">{section.heading}</h2>
+                <h2 className="font-display text-xl font-medium text-white sm:text-2xl">{section.heading}</h2>
                 {section.body.map((p) => (
                   <p key={p} className="mt-3 leading-relaxed text-silver-300">
                     {p}

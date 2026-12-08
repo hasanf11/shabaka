@@ -63,14 +63,14 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
       <section className="pb-24">
         <div className="container-x grid gap-8 lg:grid-cols-12">
           <Reveal className="glass rounded-[28px] p-6 sm:p-10 lg:col-span-7">
-            <h2 className="font-display text-2xl font-semibold text-white">{c.formTitle}</h2>
+            <h2 className="font-display text-2xl font-medium text-white">{c.formTitle}</h2>
             <p className="mt-2 text-silver-300">{c.formText}</p>
             <div className="mt-8">
               <ContactForm t={c} />
             </div>
           </Reveal>
           <Reveal delay={0.08} className="flex flex-col gap-3 lg:col-span-5">
-            <h2 className="mb-1 font-display text-xl font-semibold text-white">{c.directTitle}</h2>
+            <h2 className="mb-1 font-display text-xl font-medium text-white">{c.directTitle}</h2>
             <Channel href={whatsappLink(c.messageIntro)} external icon={<WhatsAppIcon size={22} />} label={dict.common.whatsapp} value={site.phoneDisplay} />
             <Channel href={`tel:${site.phoneE164}`} icon={<Phone className="size-5" aria-hidden="true" />} label={dict.common.call} value={site.phoneDisplay} />
             <Channel href={`mailto:${site.email}`} icon={<Mail className="size-5" aria-hidden="true" />} label={dict.common.email} value={site.email} />
