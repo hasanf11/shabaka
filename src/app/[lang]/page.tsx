@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BuildStage } from "@/components/sections/BuildStage";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DashboardDemo } from "@/components/sections/DashboardDemo";
 import { EcomSpotlight } from "@/components/sections/EcomSpotlight";
@@ -33,6 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={locale} dict={dict} />
       <TechMarquee title={home.stackTitle} />
+      <BuildStage t={home.build} rtl={locale === "ar"} />
 
       <section className="section" id="services">
         <div className="container-x">

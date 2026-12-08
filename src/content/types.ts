@@ -152,6 +152,18 @@ export type Dictionary = {
     };
     stats: { value: number; suffix: string; label: string }[];
     stackTitle: string;
+    build: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      stages: { label: string; title: string; text: string }[];
+      chips: string[];
+      mockHeadline: string;
+      mockCta: string;
+      url: string;
+      live: string;
+      scroll: string;
+    };
     services: { eyebrow: string; title: string; subtitle: string };
     spotlight: { eyebrow: string; title: string; subtitle: string; bullets: string[]; cta: string };
     work: { eyebrow: string; title: string; subtitle: string };

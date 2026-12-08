@@ -236,3 +236,30 @@ p {
   animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0ms);
 }
+
+/* Build stage (homepage 3D scroll scene) */
+@keyframes build-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+.build-fade {
+  animation: build-fade 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes build-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.build-wheel {
+  animation: build-wheel 1.6s ease-in-out infinite;
+}
