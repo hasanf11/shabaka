@@ -271,17 +271,3 @@ p {
 .build-caret {
   animation: build-caret 1s steps(1) infinite;
 }
-@keyframes build-twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.2);
-  }
-}
-.build-twinkle {
-  animation: build-twinkle 4.2s ease-in-out infinite;
-}
