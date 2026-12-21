@@ -12,16 +12,14 @@ let finishedOnce = false;
  * while the frames of the 3D scroll sequence (`<ScrollSequence preload>`) download,
  * then the screen fades away and the page can scroll.
  *
- * It never waits longer than `maxWait`: on a slow connection the page opens anyway
- * and the remaining frames keep loading in the background.
+ * It waits for every frame, however long that takes (a frame that fails to load
+ * counts as done, so it cannot hang on an error).
  */
 export function Preloader({
   label,
-  maxWait = 15000,
   minShow = 900,
 }: {
   label: string;
-  maxWait?: number;
   minShow?: number;
 }) {
   // the same on the server and at hydration (a fresh page always shows it); only a
@@ -35,6 +33,8 @@ export function Preloader({
 
   useEffect(() => {
     if (finishedOnce) return;
+    // the script is in charge: the CSS fallback for a page without it stands down
+    rootRef.current?.setAttribute("data-js", "");
     const html = document.documentElement;
     const prevOverflow = html.style.overflow;
     const prevGutter = html.style.scrollbarGutter;
@@ -82,7 +82,7 @@ export function Preloader({
       const elapsed = performance.now() - start;
       const ready =
         !section || (shown >= 1 && section.dataset.seqReady === "true");
-      if ((ready && elapsed >= minShow) || elapsed >= maxWait) return finish();
+      if (ready && elapsed >= minShow) return finish();
       raf = requestAnimationFrame(frame);
     };
 
@@ -95,7 +95,7 @@ export function Preloader({
       document.removeEventListener("seqprogress", read);
       unlock();
     };
-  }, [maxWait, minShow]);
+  }, [minShow]);
 
   if (state === "gone") return null;
 
