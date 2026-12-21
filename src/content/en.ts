@@ -80,6 +80,7 @@ export const en: Dictionary = {
     ],
     scroll3d: {
       label: "3D scroll experience",
+      loading: "Loading the 3D experience",
       eyebrow: "New: 3D scroll websites",
       title: "Scroll. Watch a website come to life.",
       hint: "Keep scrolling",

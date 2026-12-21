@@ -44,6 +44,12 @@ type Props = {
   frameClassName?: string;
   frameHeader?: ReactNode;
   label: string;
+  /**
+   * Download every frame right away instead of when the section gets close, and report
+   * the progress: the section gets `data-seq-loaded` / `data-seq-total` and fires a
+   * bubbling `seqprogress` event (see Preloader).
+   */
+  preload?: boolean;
   /** Shown under the canvas until the first frame is drawn (and without JavaScript). */
   poster?: ReactNode;
   /** Rendered inside the frame box, above the canvas. */
@@ -95,6 +101,7 @@ export function ScrollSequence({
   frameClassName,
   frameHeader,
   label,
+  preload = false,
   poster,
   frameOverlay,
   children,
@@ -310,13 +317,21 @@ export function ScrollSequence({
       for (const i of [...bitmaps.keys()]) evict(i);
       decoding.clear();
       const queue = loadOrder(list.length);
+      const total = list.length;
       let active = 0;
+      let done = 0;
+      const report = () => {
+        section!.dataset.seqLoaded = String(done);
+        section!.dataset.seqTotal = String(total);
+        section!.dispatchEvent(new CustomEvent("seqprogress", { bubbles: true, detail: { loaded: done, total } }));
+      };
+      report();
       const next = () => {
         while (!disposed && gen === generation && active < 6 && queue.length) {
           const i = queue.shift()!;
           active++;
           // after the first frames, never compete with the page's own images and scripts
-          const priority: RequestPriority = queue.length < list.length - 2 ? "low" : "auto";
+          const priority: RequestPriority = preload || queue.length >= list.length - 2 ? "auto" : "low";
           fetch(frameUrl(folder, list[i]), { priority })
             .then((r) => (r.ok ? r.blob() : null))
             .catch(() => null)
@@ -324,6 +339,8 @@ export function ScrollSequence({
               active--;
               if (disposed || gen !== generation) return;
               blobs[i] = blob;
+              done++;
+              report();
               if (blob) pump();
               next();
             });
@@ -344,6 +361,11 @@ export function ScrollSequence({
       { rootMargin: "150% 0px" },
     );
     io.observe(section);
+    if (preload) {
+      started = true;
+      size();
+      load();
+    }
 
     const ro = new ResizeObserver(() => {
       size();
@@ -375,7 +397,7 @@ export function ScrollSequence({
       bitmaps.clear();
       shown?.close();
     };
-  }, [desktop, mobile, mobileQuery, fit]);
+  }, [desktop, mobile, mobileQuery, fit, preload]);
 
   const viewport = (
     <div className={viewportClassName}>
@@ -386,7 +408,7 @@ export function ScrollSequence({
   );
 
   return (
-    <section ref={sectionRef} aria-label={label} className={`group/seq relative ${className}`}>
+    <section ref={sectionRef} aria-label={label} data-seq-preload={preload || undefined} className={`group/seq relative ${className}`}>
       <div className={`sticky top-0 h-svh overflow-hidden ${stageClassName}`}>
         {frameClassName !== undefined ? (
           <div className={frameClassName} dir="ltr">

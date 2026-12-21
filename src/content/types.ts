@@ -161,6 +161,8 @@ export type Dictionary = {
     stats: { value: number; suffix: string; label: string }[];
     scroll3d: {
       label: string;
+      /** Shown on the loading screen while the frames download. */
+      loading: string;
       eyebrow: string;
       title: string;
       hint: string;

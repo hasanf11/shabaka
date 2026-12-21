@@ -1,9 +1,9 @@
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import Image from "next/image";
 import { WhatsAppIcon } from "@/components/icons";
 import CountUp from "@/components/reactbits/CountUp";
 import ShinyText from "@/components/reactbits/ShinyText";
 import { LinkButton } from "@/components/ui/Button";
+import { Orbit } from "@/components/ui/Orbit";
 import { RotatingWords } from "@/components/ui/RotatingWords";
 import type { Dictionary } from "@/content";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -67,7 +67,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
 
         <div className="hero-in [--d:200ms] relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
-          <HeroGlobe />
+          <Orbit priority sizes="(min-width: 1024px) 40vw, 80vw" />
           <a
             href={whatsappLink(dict.contact.messageIntro)}
             target="_blank"
@@ -103,30 +103,5 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </dl>
       </div>
     </section>
-  );
-}
-
-function HeroGlobe() {
-  return (
-    <div className="relative aspect-square w-full">
-      {/* glow */}
-      <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand-500/30 blur-[70px]" />
-      {/* orbit rings */}
-      <div aria-hidden="true" className="absolute inset-[2%] animate-spin-slow rounded-full border border-dashed border-brand-300/20" />
-      <div aria-hidden="true" className="absolute inset-[-6%] rounded-full border border-brand-200/[0.07]" />
-      <div aria-hidden="true" className="absolute inset-[2%] animate-spin-slow [animation-direction:reverse] [animation-duration:26s]">
-        <span className="absolute top-0 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-glow shadow-[0_0_18px_4px_rgb(72_227_250/0.7)]" />
-      </div>
-      <div className="absolute inset-[6%] animate-float">
-        <Image
-          src="/brand/globe.webp"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 40vw, 80vw"
-          className="object-contain mix-blend-screen [mask-image:radial-gradient(closest-side,#000_82%,transparent)]"
-        />
-      </div>
-    </div>
   );
 }

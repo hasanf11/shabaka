@@ -237,6 +237,21 @@ p {
   animation-delay: var(--d, 0ms);
 }
 
+/* Loading screen: the hero's entrance waits for it, and if the script never runs it
+   gets out of the way on its own */
+html:has(#preloader[data-state="loading"]) .hero-in {
+  animation-play-state: paused;
+}
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+#preloader[data-state="loading"] {
+  animation: preloader-failsafe 0.6s 25s both;
+}
+
 /* Scroll sequences: overlays start hidden (except the first) until the script positions them. */
 [data-seq-from]:not([data-seq-from="0"]) {
   opacity: 0;
