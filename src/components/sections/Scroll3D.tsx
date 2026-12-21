@@ -76,7 +76,7 @@ export function Scroll3D({ locale, dict }: { locale: Locale; dict: Dictionary })
               key={chapter.kicker}
               data-seq-from={windows[i][0]}
               data-seq-to={windows[i][1]}
-              className="absolute inset-x-5 bottom-16 max-w-md will-change-transform sm:inset-x-8 sm:bottom-20 lg:bottom-24 [@media(max-aspect-ratio:1/1)]:top-[calc(var(--header-h)+1rem)] [@media(max-aspect-ratio:1/1)]:bottom-auto"
+              className="absolute inset-x-5 bottom-16 max-w-md will-change-transform [text-shadow:0_2px_20px_rgb(4_13_29/0.9),0_0_2px_rgb(4_13_29/0.6)] sm:inset-x-8 sm:bottom-20 lg:bottom-24 [@media(max-aspect-ratio:1/1)]:top-[calc(var(--header-h)+1rem)] [@media(max-aspect-ratio:1/1)]:bottom-auto"
             >
               <span className="font-brand text-xs tracking-[0.2em] text-glow uppercase rtl:font-arabic rtl:tracking-normal">{chapter.kicker}</span>
               <h3 className="mt-3 font-display text-3xl leading-[1.1] font-semibold text-white sm:text-4xl rtl:leading-[1.35]">{chapter.title}</h3>
@@ -88,7 +88,7 @@ export function Scroll3D({ locale, dict }: { locale: Locale; dict: Dictionary })
           <div
             data-seq-from="0.86"
             data-seq-to="1"
-            className="absolute inset-x-5 bottom-14 flex flex-col items-center text-center will-change-transform sm:bottom-20"
+            className="absolute inset-x-5 bottom-14 flex flex-col items-center text-center will-change-transform [text-shadow:0_2px_24px_rgb(4_13_29/0.9)] sm:bottom-20"
           >
             <h3 className="max-w-2xl font-display text-3xl leading-[1.1] font-semibold text-white sm:text-4xl lg:text-5xl rtl:leading-[1.35]">{t.finalTitle}</h3>
             <p className="mt-4 text-base text-silver-200 sm:text-lg">{t.finalText}</p>
