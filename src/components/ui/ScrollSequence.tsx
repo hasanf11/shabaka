@@ -9,6 +9,8 @@ import { useEffect, useRef, type ReactNode } from "react";
  *
  * - Frames load only when the section gets close, coarse first (every 16th
  *   frame) then finer, so scrubbing works almost at once and sharpens quickly.
+ * - Frames are decoded in the background, a few ahead of the scroll, and only
+ *   decoded frames are drawn: scrolling never waits for an image to unpack.
  * - Phones get their own portrait frames, and only every `step`-th of them.
  * - Big or high-density screens switch to a sharper `hd` folder, so frames are
  *   never stretched past their real resolution.
@@ -122,59 +124,140 @@ export function ScrollSequence({
     let set: FrameSet = desktop;
     let folder = "";
     let list: number[] = [];
-    let images: (HTMLImageElement | null)[] = [];
+    /** Downloaded frames, still compressed (about 50–100 KB each). */
+    let blobs: (Blob | null)[] = [];
+    /** Decoded frames around the scroll position, ready to draw without any work. */
+    const bitmaps = new Map<number, ImageBitmap>();
+    const decoding = new Set<number>();
+    /** The bitmap on the canvas now (kept alive until another replaces it). */
+    let shown: ImageBitmap | null = null;
+    let dirty = true;
+    let frameW = 0;
+    let frameH = 0;
+    let ahead = 6;
+    let behind = 3;
+    let wantW = 0;
     let generation = 0;
     let started = false;
-    let drawn = -1;
     let current = 0;
     let target = 0;
     let raf = 0;
+    const MAX_DECODES = 3;
+
+    const indexOf = (p: number) => Math.round(p * (list.length - 1));
 
     function size() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(canvas!.clientWidth * dpr));
-      const h = Math.max(1, Math.round(canvas!.clientHeight * dpr));
+      const cw = Math.max(1, canvas!.clientWidth);
+      const ch = Math.max(1, canvas!.clientHeight);
+      wantW = cw * dpr;
+      // never more canvas pixels than the frames have: a bigger canvas only costs time, the
+      // browser scales it up just as well
+      let k = dpr;
+      if (frameW) k = Math.min(k, fit === "cover" ? Math.min(frameW / cw, frameH / ch) : Math.max(frameW / cw, frameH / ch));
+      const w = Math.max(1, Math.round(cw * k));
+      const h = Math.max(1, Math.round(ch * k));
       if (canvas!.width !== w || canvas!.height !== h) {
         canvas!.width = w;
         canvas!.height = h;
-        drawn = -1;
+        dirty = true;
       }
     }
 
-    function nearestLoaded(i: number) {
-      if (images[i]) return i;
-      for (let d = 1; d < images.length; d++) {
-        if (images[i - d]) return i - d;
-        if (images[i + d]) return i + d;
-      }
-      return -1;
-    }
-
-    function draw() {
-      if (!list.length) return;
-      const i = nearestLoaded(Math.round(current * (list.length - 1)));
-      if (i < 0 || i === drawn) return;
-      const img = images[i]!;
+    function paint(bm: ImageBitmap) {
       const cw = canvas!.width;
       const ch = canvas!.height;
-      const ir = img.naturalWidth / img.naturalHeight;
-      const cr = cw / ch;
+      const ir = bm.width / bm.height;
       let w: number;
       let h: number;
-      if ((fit === "cover") === ir > cr) {
+      if ((fit === "cover") === ir > cw / ch) {
         h = ch;
         w = h * ir;
       } else {
         w = cw;
         h = w / ir;
       }
-      ctx!.imageSmoothingEnabled = true;
-      ctx!.imageSmoothingQuality = "high";
       ctx!.fillStyle = "#040d1d";
       ctx!.fillRect(0, 0, cw, ch);
-      ctx!.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      if (drawn < 0) section!.dataset.seqReady = "true";
-      drawn = i;
+      ctx!.drawImage(bm, (cw - w) / 2, (ch - h) / 2, w, h);
+      if (!shown) section!.dataset.seqReady = "true";
+      if (shown && shown !== bm && ![...bitmaps.values()].includes(shown)) shown.close();
+      shown = bm;
+      dirty = false;
+    }
+
+    /** Draw the decoded frame closest to the scroll position. Never decodes here, so it never blocks. */
+    function draw() {
+      if (!list.length) return;
+      const want = indexOf(current);
+      let bm: ImageBitmap | undefined;
+      for (let d = 0; d < list.length && !bm; d++) bm = bitmaps.get(want - d) ?? bitmaps.get(want + d);
+      if (bm && (bm !== shown || dirty)) paint(bm);
+      else if (dirty && shown) paint(shown);
+    }
+
+    function evict(i: number) {
+      const bm = bitmaps.get(i);
+      bitmaps.delete(i);
+      if (bm && bm !== shown) bm.close();
+    }
+
+    function decode(i: number) {
+      const gen = generation;
+      decoding.add(i);
+      // decoded off the main thread, unlike drawing an <img> that is not decoded yet
+      createImageBitmap(blobs[i]!).then(
+        (bm) => {
+          decoding.delete(i);
+          if (disposed || gen !== generation) return bm.close();
+          if (bm.width !== frameW || bm.height !== frameH) {
+            frameW = bm.width;
+            frameH = bm.height;
+            // keep about 110 MB of decoded frames on computers, 50 MB on phones (more stalls the GPU)
+            const n = Math.min(12, Math.max(5, Math.floor((set === mobile ? 5e7 : 1.1e8) / (frameW * frameH * 4))));
+            behind = Math.max(2, Math.floor(n / 3));
+            ahead = n - behind;
+            size();
+          }
+          bitmaps.set(i, bm);
+          pump();
+          schedule();
+        },
+        () => {
+          decoding.delete(i);
+          blobs[i] = null;
+          pump();
+        },
+      );
+    }
+
+    /** Keep the frames just ahead of the scroll decoded, and free the ones far behind. */
+    function pump() {
+      if (!list.length || disposed) return;
+      const c = indexOf(target);
+      const dir = target >= current ? 1 : -1;
+      for (const i of [...bitmaps.keys()]) if (i < c - (dir > 0 ? behind : ahead) - 1 || i > c + (dir > 0 ? ahead : behind) + 1) evict(i);
+      let near = false;
+      for (let d = 0; d <= ahead; d++) {
+        for (const i of d === 0 ? [c] : d <= behind ? [c + dir * d, c - dir * d] : [c + dir * d]) {
+          if (i < 0 || i >= list.length) continue;
+          if (bitmaps.has(i) || decoding.has(i)) near = true;
+          else if (blobs[i] && decoding.size < MAX_DECODES) {
+            decode(i);
+            near = true;
+          }
+        }
+      }
+      // nothing downloaded near here yet: decode the closest frame there is
+      if (!near && !decoding.size) {
+        for (let d = 1; d < list.length; d++) {
+          const i = blobs[c - d] ? c - d : blobs[c + d] ? c + d : -1;
+          if (i >= 0) {
+            if (!bitmaps.has(i)) decode(i);
+            break;
+          }
+        }
+      }
     }
 
     function paintOverlays(p: number) {
@@ -197,7 +280,7 @@ export function ScrollSequence({
     function tick() {
       raf = 0;
       const diff = target - current;
-      current = reduce || Math.abs(diff) < 0.0005 ? target : current + diff * 0.2;
+      current = reduce || Math.abs(diff) < 0.0005 ? target : current + diff * 0.28;
       draw();
       paintOverlays(current);
       if (current !== target) raf = requestAnimationFrame(tick);
@@ -205,55 +288,45 @@ export function ScrollSequence({
 
     function schedule() {
       readScroll();
+      pump();
       if (!raf) raf = requestAnimationFrame(tick);
     }
 
     /** Frame set and folder for the current screen. */
     function pick() {
       const next = mq?.matches && mobile ? mobile : desktop;
-      const hd = next.hd && !saveData && canvas!.width >= next.hd.minWidth;
+      const hd = next.hd && !saveData && wantW >= next.hd.minWidth;
       return { next, nextFolder: hd ? next.hd!.src : next.src };
     }
 
     function load() {
       const gen = ++generation;
       const { next: chosen, nextFolder } = pick();
-      // same frames in a sharper folder: keep showing the soft ones until each sharp one arrives
-      const upgrade = chosen === set && images.length > 0;
       set = chosen;
       folder = nextFolder;
       list = frameList(set, saveData);
-      if (!upgrade) {
-        images = new Array(list.length).fill(null);
-        drawn = -1;
-      }
+      blobs = new Array(list.length).fill(null);
+      // the frame on the canvas stays there until a new one is ready
+      for (const i of [...bitmaps.keys()]) evict(i);
+      decoding.clear();
       const queue = loadOrder(list.length);
       let active = 0;
       const next = () => {
         while (!disposed && gen === generation && active < 6 && queue.length) {
           const i = queue.shift()!;
-          const img = new Image();
-          img.decoding = "async";
-          // after the first frames, never compete with the page's own images and scripts
-          if (queue.length < list.length - 2) img.fetchPriority = "low";
           active++;
-          img.onload = () => {
-            active--;
-            if (disposed || gen !== generation) return;
-            images[i] = img;
-            // a closer frame arrived: repaint
-            const want = Math.round(current * (list.length - 1));
-            if (drawn < 0 || i === drawn || Math.abs(i - want) < Math.abs(drawn - want)) {
-              drawn = -1;
-              schedule();
-            }
-            next();
-          };
-          img.onerror = () => {
-            active--;
-            next();
-          };
-          img.src = frameUrl(folder, list[i]);
+          // after the first frames, never compete with the page's own images and scripts
+          const priority: RequestPriority = queue.length < list.length - 2 ? "low" : "auto";
+          fetch(frameUrl(folder, list[i]), { priority })
+            .then((r) => (r.ok ? r.blob() : null))
+            .catch(() => null)
+            .then((blob) => {
+              active--;
+              if (disposed || gen !== generation) return;
+              blobs[i] = blob;
+              if (blob) pump();
+              next();
+            });
         }
       };
       next();
@@ -298,6 +371,9 @@ export function ScrollSequence({
       mq?.removeEventListener("change", onMedia);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      for (const bm of bitmaps.values()) bm.close();
+      bitmaps.clear();
+      shown?.close();
     };
   }, [desktop, mobile, mobileQuery, fit]);
 
