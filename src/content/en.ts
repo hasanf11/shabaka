@@ -78,6 +78,33 @@ export const en: Dictionary = {
       { value: 2, suffix: "", label: "Languages: Arabic and English" },
       { value: 90, suffix: "+", label: "Target speed score on Google" },
     ],
+    scroll3d: {
+      label: "3D scroll experience",
+      eyebrow: "New: 3D scroll websites",
+      title: "Scroll. Watch a website come to life.",
+      hint: "Keep scrolling",
+      chapters: [
+        {
+          kicker: "01 / Real 3D",
+          title: "Designed in 3D, not just on a screen",
+          text: "We model, light and render scenes in Blender, then turn them into motion your visitors control with their scroll.",
+        },
+        {
+          kicker: "02 / Every section, a scene",
+          title: "Your content, in layers of depth",
+          text: "Headlines, galleries and offers lift off the page and move as people scroll. Visitors stop, look and stay longer.",
+        },
+        {
+          kicker: "03 / Phone first",
+          title: "Smooth on the phone in their hand",
+          text: "Phones get their own frames, loaded in the background, so the effect stays fast even on mobile data.",
+        },
+      ],
+      finalTitle: "This is the technology inside the websites we build.",
+      finalText: "Want your clients to feel this on your website?",
+      primary: "Get a 3D website",
+      secondary: "See it live: MWM Interior",
+    },
     stackTitle: "Built with the same technology used by the biggest brands",
     services: {
       eyebrow: "What we do",
@@ -381,12 +408,42 @@ export const en: Dictionary = {
   },
   workPage: {
     metaTitle: "Our Work: Websites and Online Stores",
-    metaDescription: "Live websites and e-commerce stores designed and developed by Shabaka: the ARZ clothing store, the Ja'deer Organics food store, the Global Golden Group executive education website and the Chaletna chalet booking platform.",
+    metaDescription: "Live websites and e-commerce stores designed and developed by Shabaka: the MWM Interior Design website with its scroll-driven 3D room, the ARZ clothing store, the Ja'deer Organics food store, the Global Golden Group executive education website and the Chaletna chalet booking platform.",
     eyebrow: "Our work",
     title: "Projects that are live and selling",
     subtitle: "Every project is designed from scratch, built with modern technology, and made to work perfectly on phones.",
   },
   projects: [
+    {
+      slug: "mwm-interior",
+      name: "MWM Interior Design",
+      url: "https://mwminterior.com",
+      host: "mwminterior.com",
+      category: "Website",
+      type: "Interior design studio website",
+      badge: "3D scroll experience",
+      summary: "A cinematic website for MWM Interior Design. As visitors scroll, the camera glides through an arch into a furnished 3D room that turns from day to dusk. In English, Arabic and French.",
+      metaDescription: "MWM Interior Design website designed and developed by Shabaka: a scroll-driven 3D room modelled and lit in Blender and brought to life with Three.js, a filterable portfolio, a material library and WhatsApp enquiries, in English, Arabic and French.",
+      challenge:
+        "An interior designer sells a feeling before a floor plan. MWM needed a website that feels like walking into one of their rooms: calm, warm and quietly luxurious, while still opening fast on a phone and speaking to clients in English, Arabic and French.",
+      solution:
+        "We built a 3D room that tells the studio's story as you scroll: the MWM monogram parts, the camera passes through an arch, the light moves from day to dusk and the view rises to show the whole space. The furniture was modelled and the lighting baked in Blender. Around it: a filterable portfolio with a gallery, a material library, a clear five step process and enquiries that arrive ready on WhatsApp.",
+      highlights: ["Scroll-driven 3D room", "Lighting baked in Blender", "English, Arabic and French", "Portfolio and material library"],
+      features: [
+        { icon: "layers", title: "A 3D room you scroll through", text: "A real-time 3D scene that moves with the scroll, with a static version for older phones and visitors who prefer less motion." },
+        { icon: "sparkles", title: "Modelled and lit in Blender", text: "Custom sofa, chairs and chandelier, real-world decor pieces and soft lighting baked in Blender for a photo-like finish." },
+        { icon: "image", title: "Portfolio and materials", text: "Projects filtered by type with a swipeable gallery, plus a material library of velvet, brass, travertine and walnut." },
+        { icon: "languages", title: "Three languages", text: "English, Arabic from right to left and French, with enquiries sent on WhatsApp in the visitor's language." },
+      ],
+      stack: ["Three.js", "Blender", "GSAP", "Lenis", "Vite", "WebGL"],
+      experience: {
+        eyebrow: "The 3D experience",
+        title: "Walk through the room, right here",
+        text: "This is the real scroll journey from mwminterior.com, recorded frame by frame. Scroll down: the logo parts, the camera enters the room and the light turns from day to dusk.",
+        hint: "Scroll to move the camera",
+        caption: "Recorded from the live website. Open it to explore the 3D room in real time.",
+      },
+    },
     {
       slug: "arz",
       name: "ARZ",

@@ -38,6 +38,12 @@ export function WorkShowcase({ locale, dict, limit }: { locale: Locale; dict: Di
               </div>
               <div className="relative flex flex-col items-start lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
+                  {project.badge ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-glow/40 bg-glow/10 px-3 py-1 font-medium text-glow shadow-[0_0_24px_-6px_rgb(72_227_250/0.6)]">
+                      <span className="size-1.5 rounded-full bg-glow shadow-[0_0_8px_2px_rgb(72_227_250/0.7)]" aria-hidden="true" />
+                      {project.badge}
+                    </span>
+                  ) : null}
                   <span className="rounded-full border border-brand-300/25 bg-brand-400/10 px-3 py-1 font-medium text-brand-200">{project.category}</span>
                   <span className="text-silver-400">{project.type}</span>
                 </div>

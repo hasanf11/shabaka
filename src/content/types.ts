@@ -4,7 +4,7 @@ export type Item = { title: string; text: string; icon?: IconName };
 export type QA = { q: string; a: string };
 
 export type ServiceSlug = "websites" | "ecommerce" | "mobile-apps" | "odoo";
-export type ProjectSlug = "arz" | "jadeer-organics" | "gg-group" | "chaletna";
+export type ProjectSlug = "mwm-interior" | "arz" | "jadeer-organics" | "gg-group" | "chaletna";
 
 export type Service = {
   slug: ServiceSlug;
@@ -23,8 +23,16 @@ export type Service = {
   faqs: QA[];
 };
 
+export type Chapter = { kicker: string; title: string; text: string };
+
+/** A case study's scroll-driven 3D section (frames in /public/scroll). */
+export type ProjectExperience = { eyebrow: string; title: string; text: string; hint: string; caption: string };
+
 export type Project = {
   slug: ProjectSlug;
+  /** Short label shown on the project card, e.g. "3D scroll experience". */
+  badge?: string;
+  experience?: ProjectExperience;
   name: string;
   url: string;
   host: string;
@@ -151,6 +159,17 @@ export type Dictionary = {
       points: string[];
     };
     stats: { value: number; suffix: string; label: string }[];
+    scroll3d: {
+      label: string;
+      eyebrow: string;
+      title: string;
+      hint: string;
+      chapters: Chapter[];
+      finalTitle: string;
+      finalText: string;
+      primary: string;
+      secondary: string;
+    };
     stackTitle: string;
     services: { eyebrow: string; title: string; subtitle: string };
     spotlight: { eyebrow: string; title: string; subtitle: string; bullets: string[]; cta: string };

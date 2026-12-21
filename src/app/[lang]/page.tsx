@@ -6,6 +6,7 @@ import { EcomSpotlight } from "@/components/sections/EcomSpotlight";
 import { FaqList } from "@/components/sections/FaqList";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
+import { Scroll3D } from "@/components/sections/Scroll3D";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { TechMarquee } from "@/components/sections/TechMarquee";
 import { FeatureGrid } from "@/components/sections/WhyUs";
@@ -32,6 +33,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero locale={locale} dict={dict} />
+      <Scroll3D locale={locale} dict={dict} />
       <TechMarquee title={home.stackTitle} />
 
       <section className="section" id="services">

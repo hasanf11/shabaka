@@ -12,7 +12,8 @@ The official website of **Shabaka**, a web design and development studio: websit
 ## Features
 
 - English and Arabic (`/en`, `/ar`) with full right-to-left layout. Visitors are redirected by browser language, and their choice is remembered.
-- Pages: home, services, 4 service pages, work, 3 case studies, about, FAQ, contact, privacy, terms, 404.
+- Pages: home, services, 4 service pages, work, 5 case studies, about, FAQ, contact, privacy, terms, 404.
+- Scroll-driven 3D: on the home page a Blender-rendered scene (a laptop opens, the website peels off into 3D layers and flows into a phone) plays frame by frame as visitors scroll, and the MWM Interior case study replays that site's real 3D room journey. Frames load progressively, phones get their own lighter portrait frames. See `scripts/scroll3d/README.md` to re-render.
 - Interactive admin dashboard demo (sales by period, products with Excel import, orders with Excel export, customers, mailing list).
 - Contact form with validation that sends the message on WhatsApp or by email (no server or database needed).
 - SEO: per-page titles and descriptions, canonical and hreflang links, Open Graph and Twitter cards, sitemap with language alternates, robots.txt, web manifest, JSON-LD (Organization, WebSite, Service, FAQPage, BreadcrumbList, CreativeWork, ContactPage).

@@ -236,3 +236,11 @@ p {
   animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0ms);
 }
+
+/* Scroll sequences: overlays start hidden (except the first) until the script positions them. */
+[data-seq-from]:not([data-seq-from="0"]) {
+  opacity: 0;
+}
+[data-seq-from]:not([data-seq-from="0"]):has(a, button) {
+  visibility: hidden;
+}

@@ -4,7 +4,7 @@ import Image from "next/image";
 
 type Shot = { slug: string; name: string };
 
-function BrowserBar({ host }: { host: string }) {
+export function BrowserBar({ host }: { host: string }) {
   return (
     <div className="flex items-center gap-3 border-b border-white/5 bg-ink-800/90 px-3 py-2.5">
       <div className="flex gap-1.5">

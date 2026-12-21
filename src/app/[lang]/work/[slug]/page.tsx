@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/sections/PageSkeleton";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
+import { ProjectExperience } from "@/components/sections/ProjectExperience";
 import { FeatureGrid } from "@/components/sections/WhyUs";
-import { ExternalButton } from "@/components/ui/Button";
+import { buttonClass, ExternalButton } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PhoneShot, ScrollingBrowser } from "@/components/ui/ProjectMockup";
 import { Reveal } from "@/components/ui/Reveal";
@@ -79,10 +80,18 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
           { label: project.name, href: localePath(locale, `/work/${project.slug}`) },
         ]}
       >
-        <ExternalButton href={project.url} size="lg">
-          {dict.common.visitSite}
-          <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-        </ExternalButton>
+        <div className="flex flex-wrap gap-3">
+          <ExternalButton href={project.url} size="lg">
+            {dict.common.visitSite}
+            <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+          </ExternalButton>
+          {project.experience ? (
+            <a href="#experience" className={buttonClass("secondary", "lg")}>
+              {project.experience.eyebrow}
+              <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
       </PageHero>
 
       <section className="pb-16 md:pb-24">
@@ -120,6 +129,8 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
           </dl>
         </div>
       </section>
+
+      <ProjectExperience project={project} />
 
       <section className="section pt-0!">
         <div className="container-x grid gap-4 lg:grid-cols-2">
