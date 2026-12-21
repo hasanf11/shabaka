@@ -8,8 +8,9 @@ import { localePath, type Locale } from "@/lib/i18n";
 
 /** Frames rendered in Blender (Cycles): see scripts/scroll3d/scene.py. */
 const FRAMES = {
-  desktop: { src: "/scroll/shabaka-v1/desktop", count: 150 },
-  mobile: { src: "/scroll/shabaka-v1/mobile", count: 150, step: 2 },
+  // 1600 px frames, or the 2560 px originals on wide and high-density screens
+  desktop: { src: "/scroll/shabaka-v2/desktop", count: 150, hd: { src: "/scroll/shabaka-v2/desktop-hd", minWidth: 1760 } },
+  mobile: { src: "/scroll/shabaka-v2/mobile", count: 150, step: 2 },
 };
 
 /**

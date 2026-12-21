@@ -12,7 +12,7 @@ import type { Project } from "@/content/types";
 export function ProjectExperience({ project }: { project: Project }) {
   const exp = project.experience;
   if (!exp) return null;
-  const base = `/scroll/${project.slug}-v1`;
+  const base = `/scroll/${project.slug}-v2`;
   const desktop = { src: `${base}/desktop`, count: 120 };
   const mobile = { src: `${base}/mobile`, count: 120, step: 2 };
 

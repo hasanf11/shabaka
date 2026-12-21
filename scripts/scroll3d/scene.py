@@ -36,6 +36,10 @@ args = ap.parse_args(argv)
 TEX = args.tex or os.path.join(os.path.dirname(os.path.abspath(__file__)), "tex")
 N = 150  # frames
 MOBILE = args.variant == "mobile"
+VIEW = os.environ.get("VIEW", "Khronos PBR Neutral")
+NEUTRAL = VIEW != "AgX"  # Standard / PBR Neutral keep website colours exact
+# how bright the website images glow; with the Standard view 1.0 shows them exactly as they are
+SCREEN_GAIN = 1.0 if NEUTRAL else 1.35
 
 
 def F(t):
@@ -133,22 +137,23 @@ def principled(name, color=(0.8, 0.8, 0.8), metallic=0.0, rough=0.5, coat=0.0, e
     return m
 
 
-def image_material(name, file, strength=1.0, rough=0.2):
-    """Screen: the image glows (emission) under a thin glossy glass layer."""
+def image_material(name, file, strength=1.0, rough=None):
+    """A screen: the website image as pure light. No glass layer on top, so it stays
+    crisp and true to its colours (a reflective layer made screens look milky)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
-    p = nt.nodes["Principled BSDF"]
-    p.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1)
-    p.inputs["Roughness"].default_value = rough
-    p.inputs["Coat Weight"].default_value = 0.0
-    p.inputs["Specular IOR Level"].default_value = 0.15
-    p.inputs["Coat Roughness"].default_value = 0.1
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(n)
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.image = bpy.data.images.load(os.path.join(TEX, file))
     tex.interpolation = "Cubic"
-    nt.links.new(tex.outputs["Color"], p.inputs["Emission Color"])
-    p.inputs["Emission Strength"].default_value = strength
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.name = "Screen"
+    em.inputs["Strength"].default_value = strength
+    nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
 
@@ -204,9 +209,9 @@ M_ALU_DARK = principled("aluminium_dark", (0.16, 0.18, 0.22), metallic=1.0, roug
 M_KEY = principled("keys", (0.012, 0.014, 0.018), rough=0.55)
 M_PAD = principled("trackpad", (0.35, 0.38, 0.43), metallic=0.9, rough=0.18)
 M_BEZEL = principled("bezel", (0.004, 0.005, 0.007), rough=0.08, coat=1.0)
-M_GLOW = principled("glow", (0, 0, 0), emission=GLOW, strength=3.2)
+M_GLOW = principled("glow", (0, 0, 0), emission=GLOW, strength=1.7 if NEUTRAL else 3.2)
 M_LINE = principled("line", (0, 0, 0), emission=(0.02, 0.62, 1.0), strength=1.6)
-M_GLOW_SOFT = principled("glow_soft", (0, 0, 0), emission=GLOW, strength=2.2)
+M_GLOW_SOFT = principled("glow_soft", (0, 0, 0), emission=GLOW, strength=1.4 if NEUTRAL else 2.2)
 M_NODE = principled("node", (0, 0, 0), emission=(0.55, 0.95, 1.0), strength=14.0)
 
 # floor: dark glossy navy with a faint glowing grid that fades with distance
@@ -325,7 +330,7 @@ cards = []
 files = ["laptop.png", "card1.png", "card2.png", "card3.png", "card4.png"]
 for i, f in enumerate(files):
     root = empty(f"Card{i}")
-    face = rrect_face(f"card{i}", SW, SH, 0.045, image_material(f"card{i}", f, strength=1.0, rough=0.25), parent=root)
+    face = rrect_face(f"card{i}", SW, SH, 0.045, image_material(f"card{i}", f, strength=SCREEN_GAIN), parent=root)
     rim = rrect_face(f"rim{i}", SW + 0.035, SH + 0.035, 0.06, M_GLOW, parent=root)
     rim.location.z = -0.006
     back = rrect_face(f"back{i}", SW + 0.034, SH + 0.034, 0.06, M_BEZEL, parent=root)
@@ -351,12 +356,16 @@ phone_rim = rrect_prism("phone_rim", PW + 0.012, PH + 0.012, 0.012, 0.135, M_GLO
 phone_rim.location.z = -0.006
 
 # ── lights ─────────────────────────────────────────────────────────────
+# the Standard view has no highlight roll-off: lights are dimmer so the floor does not burn out
+LIGHT_GAIN = 0.62 if NEUTRAL else 1.0
+
+
 def area(name, loc, target, size, energy, color, shape="RECTANGLE", size_y=None):
     ld = bpy.data.lights.new(name, "AREA")
     ld.shape = shape
     ld.size = size
     ld.size_y = size_y or size
-    ld.energy = energy
+    ld.energy = energy * LIGHT_GAIN
     ld.color = color
     ob = link(bpy.data.objects.new(name, ld))
     ob.location = loc
@@ -364,7 +373,7 @@ def area(name, loc, target, size, energy, color, shape="RECTANGLE", size_y=None)
     return ob
 
 area("key", (-4.5, -5.5, 6.5), (0, 0, 0.8), 6, 650, (0.82, 0.9, 1.0), size_y=3).data.spread = math.radians(70)
-area("rim", (0, 6.5, 2.8), (0, 0, 1.3), 9, 1250, GLOW, size_y=0.6).data.spread = math.radians(55)
+area("rim", (0, 6.5, 2.8), (0, 0, 1.3), 9, 1250 * (0.7 if NEUTRAL else 1.0), GLOW, size_y=0.6).data.spread = math.radians(55)
 area("side", (7.0, 3.5, 3.2), (0, 0, 1.0), 3, 600, (0.2, 0.55, 1.0)).data.spread = math.radians(60)
 area("top", (0, -1, 7.5), (0, -1, 0), 5, 220, (0.85, 0.92, 1.0)).data.spread = math.radians(50)
 area("kick", (-6, 1.5, 1.6), (0, 0, 0.8), 2, 220, (0.15, 0.45, 1.0)).data.spread = math.radians(45)
@@ -418,7 +427,7 @@ con = cam.constraints.new("TRACK_TO")
 con.target = aim
 con.track_axis = "TRACK_NEGATIVE_Z"
 con.up_axis = "UP_Y"
-cam_data.dof.use_dof = True
+cam_data.dof.use_dof = False  # everything sharp: the website on the screens is the subject
 cam_data.dof.focus_object = aim
 cam_data.dof.aperture_fstop = 2.8
 cam_data.lens = 34
@@ -475,8 +484,8 @@ krot(laptop, 0.30, (0, 0, 0))
 krot(hinge, 0.0, (0, 0, 0))
 krot(hinge, 0.05, (0, 0, 0))
 krot(hinge, 0.28, (OPEN, 0, 0))
-screen_p = M_SCREEN.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for t, v in [(0.0, 0.0), (0.12, 0.0), (0.27, 1.15)]:
+screen_p = M_SCREEN.node_tree.nodes["Screen"].inputs["Strength"]
+for t, v in [(0.0, 0.0), (0.12, 0.0), (0.27, SCREEN_GAIN)]:
     screen_p.default_value = v
     screen_p.keyframe_insert("default_value", frame=F(t))
 
@@ -521,8 +530,8 @@ kloc(phone, 0.52, Vector((8.5, -3.5, Z0 + 2.2)))
 krot(phone, 0.52, (math.radians(70), math.radians(-40), math.radians(-95)))
 kloc(phone, 0.68, PHONE_POS)
 krot(phone, 0.68, PHONE_ROT)
-pscreen_p = M_PSCREEN.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-for t, v in [(0.0, 0.0), (0.74, 0.0), (0.84, 1.1)]:
+pscreen_p = M_PSCREEN.node_tree.nodes["Screen"].inputs["Strength"]
+for t, v in [(0.0, 0.0), (0.74, 0.0), (0.84, SCREEN_GAIN)]:
     pscreen_p.default_value = v
     pscreen_p.keyframe_insert("default_value", frame=F(t))
 
@@ -545,26 +554,31 @@ cy = scene.cycles
 cy.device = "CPU"
 cy.samples = args.samples
 cy.use_adaptive_sampling = True
-cy.adaptive_threshold = 0.02
+cy.adaptive_threshold = 0.015
 cy.use_denoising = True
 cy.denoiser = "OPENIMAGEDENOISE"
-cy.max_bounces = 8
-cy.glossy_bounces = 4
-cy.diffuse_bounces = 3
-cy.transmission_bounces = 4
+cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+cy.denoising_prefilter = "ACCURATE"
+cy.denoising_quality = "HIGH"
+cy.max_bounces = 6
+cy.glossy_bounces = 3
+cy.diffuse_bounces = 2
+cy.transmission_bounces = 2
 cy.caustics_reflective = False
 cy.caustics_refractive = False
 cy.sample_clamp_indirect = 4.0
 cy.blur_glossy = 1.0
 r.use_persistent_data = True
 r.film_transparent = False
-scene.view_settings.view_transform = "AgX"
-scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.view_transform = VIEW
+if VIEW == "AgX":
+    scene.view_settings.look = "AgX - Medium High Contrast"
 scene.view_settings.exposure = 0.15
 if MOBILE:
-    r.resolution_x, r.resolution_y = 720, 1280
+    r.resolution_x, r.resolution_y = 1080, 1920
 else:
-    r.resolution_x, r.resolution_y = 1600, 900
+    r.resolution_x, r.resolution_y = 2560, 1440
+r.filter_size = 1.2  # a little crisper than the default 1.5 px pixel filter
 r.resolution_percentage = int(100 * args.scale)
 r.image_settings.file_format = "PNG"
 r.image_settings.color_depth = "8"

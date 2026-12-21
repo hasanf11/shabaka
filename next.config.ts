@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
-        // scroll sequences live in versioned folders (shabaka-v1…): a new render gets a new folder
+        // scroll sequences live in versioned folders (shabaka-v2…): a new render gets a new folder
         source: "/scroll/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },

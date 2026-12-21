@@ -10,6 +10,8 @@ import { useEffect, useRef, type ReactNode } from "react";
  * - Frames load only when the section gets close, coarse first (every 16th
  *   frame) then finer, so scrubbing works almost at once and sharpens quickly.
  * - Phones get their own portrait frames, and only every `step`-th of them.
+ * - Big or high-density screens switch to a sharper `hd` folder, so frames are
+ *   never stretched past their real resolution.
  * - Overlays: any child element with `data-seq-from` / `data-seq-to` (0..1)
  *   fades in and out with the scroll; `data-seq-bar` is scaled as a progress bar.
  */
@@ -20,6 +22,8 @@ export type FrameSet = {
   count: number;
   /** Load every n-th frame (the last frame is always included). */
   step?: number;
+  /** Sharper copy of the same frames, used once the canvas is at least `minWidth` device pixels wide. */
+  hd?: { src: string; minWidth: number };
 };
 
 type Props = {
@@ -45,7 +49,7 @@ type Props = {
   children?: ReactNode;
 };
 
-const frameUrl = (set: FrameSet, n: number) => `${set.src}/${String(n).padStart(4, "0")}.webp`;
+const frameUrl = (folder: string, n: number) => `${folder}/${String(n).padStart(4, "0")}.webp`;
 
 /** Frame numbers (1-based) this device will use. */
 function frameList(set: FrameSet, saveData: boolean) {
@@ -116,6 +120,7 @@ export function ScrollSequence({
 
     let disposed = false;
     let set: FrameSet = desktop;
+    let folder = "";
     let list: number[] = [];
     let images: (HTMLImageElement | null)[] = [];
     let generation = 0;
@@ -163,6 +168,8 @@ export function ScrollSequence({
         w = cw;
         h = w / ir;
       }
+      ctx!.imageSmoothingEnabled = true;
+      ctx!.imageSmoothingQuality = "high";
       ctx!.fillStyle = "#040d1d";
       ctx!.fillRect(0, 0, cw, ch);
       ctx!.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
@@ -201,12 +208,25 @@ export function ScrollSequence({
       if (!raf) raf = requestAnimationFrame(tick);
     }
 
+    /** Frame set and folder for the current screen. */
+    function pick() {
+      const next = mq?.matches && mobile ? mobile : desktop;
+      const hd = next.hd && !saveData && canvas!.width >= next.hd.minWidth;
+      return { next, nextFolder: hd ? next.hd!.src : next.src };
+    }
+
     function load() {
       const gen = ++generation;
-      set = mq?.matches && mobile ? mobile : desktop;
+      const { next: chosen, nextFolder } = pick();
+      // same frames in a sharper folder: keep showing the soft ones until each sharp one arrives
+      const upgrade = chosen === set && images.length > 0;
+      set = chosen;
+      folder = nextFolder;
       list = frameList(set, saveData);
-      images = new Array(list.length).fill(null);
-      drawn = -1;
+      if (!upgrade) {
+        images = new Array(list.length).fill(null);
+        drawn = -1;
+      }
       const queue = loadOrder(list.length);
       let active = 0;
       const next = () => {
@@ -214,13 +234,16 @@ export function ScrollSequence({
           const i = queue.shift()!;
           const img = new Image();
           img.decoding = "async";
+          // after the first frames, never compete with the page's own images and scripts
+          if (queue.length < list.length - 2) img.fetchPriority = "low";
           active++;
           img.onload = () => {
             active--;
             if (disposed || gen !== generation) return;
             images[i] = img;
             // a closer frame arrived: repaint
-            if (drawn < 0 || Math.abs(i - Math.round(current * (list.length - 1))) < Math.abs(drawn - Math.round(current * (list.length - 1)))) {
+            const want = Math.round(current * (list.length - 1));
+            if (drawn < 0 || i === drawn || Math.abs(i - want) < Math.abs(drawn - want)) {
               drawn = -1;
               schedule();
             }
@@ -230,7 +253,7 @@ export function ScrollSequence({
             active--;
             next();
           };
-          img.src = frameUrl(set, list[i]);
+          img.src = frameUrl(folder, list[i]);
         }
       };
       next();
@@ -251,6 +274,8 @@ export function ScrollSequence({
 
     const ro = new ResizeObserver(() => {
       size();
+      // the window grew past the sharp tier: switch up (never down, the sharp frames still look right smaller)
+      if (started && set.hd && folder !== set.hd.src && pick().nextFolder === set.hd.src) load();
       schedule();
     });
     ro.observe(canvas);
