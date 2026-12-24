@@ -127,7 +127,7 @@ export function Preloader({
       <div className="relative w-[min(64vw,20rem)] transition-transform duration-[900ms] ease-out-expo group-data-[state=leaving]/pre:scale-[1.6]">
         <Orbit
           sizes="20rem"
-          priority
+          preload
           orbitClassName="animate-[spin_2.6s_linear_infinite]"
         >
           {/* progress: the orbit's ring fills as the frames arrive */}

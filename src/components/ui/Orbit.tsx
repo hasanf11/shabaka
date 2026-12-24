@@ -7,13 +7,13 @@ import type { ReactNode } from "react";
  */
 export function Orbit({
   sizes,
-  priority = false,
+  preload = false,
   orbitClassName = "animate-spin-slow [animation-direction:reverse] [animation-duration:26s]",
   className = "",
   children,
 }: {
   sizes: string;
-  priority?: boolean;
+  preload?: boolean;
   /** Animation of the circling light. */
   orbitClassName?: string;
   className?: string;
@@ -32,12 +32,12 @@ export function Orbit({
       </div>
       <div className="absolute inset-[6%] animate-float">
         <Image
-          src="/brand/globe.webp"
+          src="/brand/globe-web.webp"
           alt=""
           fill
-          priority={priority}
+          preload={preload}
           sizes={sizes}
-          className="object-contain mix-blend-screen [mask-image:radial-gradient(closest-side,#000_82%,transparent)]"
+          className="object-contain"
         />
       </div>
       {children}

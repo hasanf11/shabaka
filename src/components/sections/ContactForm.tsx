@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Mail } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { WhatsAppIcon } from "@/components/icons";
 import { buttonClass } from "@/components/ui/Button";
@@ -10,6 +10,7 @@ import { mailtoLink, whatsappLink } from "@/lib/site";
 type Fields = { name: string; phone: string; email: string; service: string; budget: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 type Channel = "whatsapp" | "email";
+type Status = "idle" | "sending" | "opened" | "emailed" | "failed";
 
 const LIMITS: Record<keyof Fields, number> = { name: 80, phone: 20, email: 120, service: 80, budget: 80, message: 1500 };
 
@@ -22,7 +23,8 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
   const id = useId();
   const [fields, setFields] = useState<Fields>({ name: "", phone: "", email: "", service: "", budget: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [website, setWebsite] = useState("");
 
   const set = (key: keyof Fields) => (value: string) => {
     setFields((f) => ({ ...f, [key]: value.slice(0, LIMITS[key]) }));
@@ -68,13 +70,48 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
       document.getElementById(`${id}-${first}`)?.focus();
       return;
     }
-    const body = compose();
     if (channel === "whatsapp") {
-      window.open(whatsappLink(body), "_blank", "noopener,noreferrer");
+      window.open(whatsappLink(compose()), "_blank", "noopener,noreferrer");
+      setStatus("opened");
     } else {
-      window.location.href = mailtoLink(`${fields.service} | ${clean(fields.name, LIMITS.name)}`, body);
+      void sendEmail();
     }
-    setSent(true);
+  };
+
+  /** Sends the form to our server, which emails it to the business inbox. */
+  const sendEmail = async () => {
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: clean(fields.name, LIMITS.name),
+          phone: clean(fields.phone, LIMITS.phone),
+          email: clean(fields.email, LIMITS.email),
+          service: fields.service,
+          budget: fields.budget,
+          message: clean(fields.message, LIMITS.message),
+          website,
+        }),
+      });
+      if (res.status === 503) {
+        // Email sending isn't set up on the server yet: use the visitor's mail app instead.
+        openMailApp();
+        setStatus("opened");
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("emailed");
+      setFields({ name: "", phone: "", email: "", service: "", budget: "", message: "" });
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  const openMailApp = () => {
+    window.location.href = mailtoLink(`${fields.service} | ${clean(fields.name, LIMITS.name)}`, compose());
   };
 
   const onSubmit = (event: FormEvent) => {
@@ -94,7 +131,14 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} noValidate className="relative flex flex-col gap-5">
+      {/* Honeypot for spam bots: hidden from people and screen readers. */}
+      <div aria-hidden="true" className="sr-only">
+        <label>
+          Website
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        </label>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-name`} className="text-sm font-medium text-silver-100">
@@ -164,18 +208,31 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
           <WhatsAppIcon size={18} />
           {t.sendWhatsapp}
         </button>
-        <button type="button" onClick={() => send("email")} className={buttonClass("secondary", "lg", "w-full sm:flex-1")}>
-          <Mail className="size-4" aria-hidden="true" />
-          {t.sendEmail}
+        <button type="button" onClick={() => send("email")} disabled={status === "sending"} aria-busy={status === "sending"} className={buttonClass("secondary", "lg", "w-full sm:flex-1 disabled:cursor-wait disabled:opacity-70")}>
+          {status === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Mail className="size-4" aria-hidden="true" />}
+          {status === "sending" ? t.sending : t.sendEmail}
         </button>
       </div>
       <p className="text-xs text-silver-400">{t.privacyNote}</p>
-      {sent ? (
-        <p role="status" className="flex items-center gap-2 rounded-2xl border border-emerald-300/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
-          <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
-          {t.success}
-        </p>
-      ) : null}
+      <div aria-live="polite">
+        {status === "opened" || status === "emailed" ? (
+          <p role="status" className="flex items-center gap-2 rounded-2xl border border-emerald-300/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
+            <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+            {status === "emailed" ? t.emailSent : t.success}
+          </p>
+        ) : null}
+        {status === "failed" ? (
+          <div role="alert" className="flex items-start gap-2 rounded-2xl border border-rose-300/25 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+            <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <p>
+              {t.emailFailed}{" "}
+              <button type="button" onClick={openMailApp} className="font-medium text-white underline underline-offset-2">
+                {t.openMailApp}
+              </button>
+            </p>
+          </div>
+        ) : null}
+      </div>
     </form>
   );
 }

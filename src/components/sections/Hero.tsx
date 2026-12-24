@@ -66,8 +66,8 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </ul>
         </div>
 
-        <div className="hero-in [--d:200ms] relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
-          <Orbit priority sizes="(min-width: 1024px) 40vw, 80vw" />
+        <div className="hero-in [--d:0ms] relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
+          <Orbit preload sizes="(min-width: 1024px) 40vw, 80vw" />
           <a
             href={whatsappLink(dict.contact.messageIntro)}
             target="_blank"

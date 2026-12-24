@@ -241,6 +241,10 @@ export type Dictionary = {
     invalidPhone: string;
     tooShort: string;
     success: string;
+    sending: string;
+    emailSent: string;
+    emailFailed: string;
+    openMailApp: string;
     privacyNote: string;
     directTitle: string;
     hoursLabel: string;

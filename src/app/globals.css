@@ -225,15 +225,16 @@ p {
 }
 
 /* Hero entrance (CSS only so the first paint is never blocked by JavaScript) */
+/* Opacity + transform only: animating a blur filter makes phones repaint the
+   whole hero every frame, which shows up as lag on first load. */
 @keyframes hero-in {
   from {
     opacity: 0;
     transform: translate3d(0, 18px, 0);
-    filter: blur(6px);
   }
 }
 .hero-in {
-  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0ms);
 }
 

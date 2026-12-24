@@ -38,7 +38,7 @@ export function EcomSpotlight({ locale, dict }: { locale: Locale; dict: Dictiona
 
         <Reveal delay={0.1} className="relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]">
           <div aria-hidden="true" className="absolute inset-[10%] rounded-full bg-brand-400/25 blur-[80px]" />
-          <PhoneShot slug="jadeer-organics" name="Ja'deer Organics" className="relative animate-float" />
+          <PhoneShot slug="arz" name="ARZ" className="relative animate-float" />
 
           <div className="absolute border border-brand-200/15 bg-ink-850/95 backdrop-blur top-[12%] -start-4 flex items-center gap-3 rounded-2xl px-3.5 py-3 shadow-2xl sm:-start-24">
             <span className="inline-flex size-9 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
