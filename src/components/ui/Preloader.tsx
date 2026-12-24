@@ -47,6 +47,7 @@ export function Preloader({
 
     const section = document.querySelector<HTMLElement>("[data-seq-preload]");
     const start = performance.now();
+    let last = start;
     let target = 0;
     let shown = 0;
     let lastPct = -1;
@@ -67,8 +68,11 @@ export function Preloader({
     };
 
     const frame = () => {
-      shown += (target - shown) * 0.14;
-      if (target - shown < 0.002) shown = target;
+      // eased by time, not by frame: a slow device must not wait longer once the frames are in
+      const now = performance.now();
+      shown += (target - shown) * (1 - Math.exp(-(now - last) / 110));
+      last = now;
+      if (target - shown < 0.005) shown = target;
       const pct = Math.floor(shown * 100);
       if (pct !== lastPct) {
         lastPct = pct;
