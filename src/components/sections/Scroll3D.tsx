@@ -107,8 +107,13 @@ export function Scroll3D({
                 key={chapter.kicker}
                 data-seq-from={windows[i][0]}
                 data-seq-to={windows[i][1]}
-                className="absolute inset-x-5 bottom-16 max-w-md will-change-transform [text-shadow:0_2px_20px_rgb(4_13_29/0.9),0_0_2px_rgb(4_13_29/0.6)] sm:inset-x-8 sm:bottom-20 lg:bottom-24 [@media(max-aspect-ratio:1/1)]:top-[calc(var(--header-h)+1rem)] [@media(max-aspect-ratio:1/1)]:bottom-auto"
+                className="absolute inset-x-5 bottom-16 isolate max-w-md will-change-transform [text-shadow:0_2px_20px_rgb(4_13_29/0.9),0_0_2px_rgb(4_13_29/0.6)] sm:inset-x-8 sm:bottom-20 lg:bottom-24 [@media(max-aspect-ratio:1/1)]:top-[calc(var(--header-h)+1rem)] [@media(max-aspect-ratio:1/1)]:bottom-auto"
               >
+                {/* soft shade, so the caption never mixes with the text on the 3D screens */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-x-64 -inset-y-28 -z-10 bg-[radial-gradient(closest-side,rgb(4_13_29/0.96)_52%,rgb(4_13_29/0.7)_72%,transparent)] [@media(max-aspect-ratio:1/1)]:hidden"
+                />
                 <span className="font-brand text-xs tracking-[0.2em] text-glow uppercase rtl:font-arabic rtl:tracking-normal">
                   {chapter.kicker}
                 </span>
