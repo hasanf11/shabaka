@@ -11,11 +11,11 @@ import { localePath, type Locale } from "@/lib/i18n";
 const FRAMES = {
   // 1600 px frames, or the 2560 px originals on wide and high-density screens
   desktop: {
-    src: "/scroll/shabaka-v2/desktop",
+    src: "/scroll/shabaka-v3/desktop",
     count: 150,
-    hd: { src: "/scroll/shabaka-v2/desktop-hd", minWidth: 1760 },
+    hd: { src: "/scroll/shabaka-v3/desktop-hd", minWidth: 1760 },
   },
-  mobile: { src: "/scroll/shabaka-v2/mobile", count: 150, step: 2 },
+  mobile: { src: "/scroll/shabaka-v3/mobile", count: 150, step: 2 },
 };
 
 /**

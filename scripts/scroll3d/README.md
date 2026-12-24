@@ -3,11 +3,11 @@
 The 3D scroll sections are frame sequences played on a `<canvas>` as the visitor scrolls
 (`src/components/ui/ScrollSequence.tsx`). Frames live in versioned folders under
 `public/scroll/` and are cached forever, so **a new render goes in a new folder**
-(`shabaka-v2`…) and the component's path is updated.
+(`shabaka-v3`…) and the component's path is updated.
 
 | Sequence | Where | Made with | Frames |
 |---|---|---|---|
-| `shabaka-v2` | Home page, after the hero | Blender (Cycles): `scene.py` | 150 desktop (1600×900, and 2560×1440 in `desktop-hd`), 76 phone (1080×1920) |
+| `shabaka-v3` | Home page, after the hero | Blender (Cycles): `scene.py` | 150 desktop (1600×900, and 2560×1440 in `desktop-hd`), 76 phone (1080×1920) |
 | `mwm-interior-v2` | MWM Interior case study | Recorded from the live site: `capture.mjs` | 120 desktop (1600×1000), 61 phone (780×1688) |
 
 Wide and high-density screens (a canvas of 1760 device pixels or more) load `desktop-hd`;
@@ -18,7 +18,7 @@ need the odd frames plus the last one.
 
 ## Home: the Blender scene (`scene.py`)
 
-A floating aluminium laptop opens, the MWM website on its screen peels off into five
+A floating aluminium laptop opens, the Shabaka website on its screen peels off into five
 3D layers, the layers pour into a phone, and a glowing network links the devices.
 Everything (models, materials, lights, camera, animation) is built by the script.
 
@@ -38,9 +38,9 @@ Everything (models, materials, lights, camera, animation) is built by the script
 3. Finish and encode (vignette, WebP):
 
    ```bash
-   python post.py frames/desktop ../../public/scroll/shabaka-v2/desktop-hd --vignette 0.25 --quality 86
-   python post.py frames/desktop ../../public/scroll/shabaka-v2/desktop --width 1600 --vignette 0.25 --quality 86
-   python post.py frames/mobile ../../public/scroll/shabaka-v2/mobile --vignette 0.25 --quality 84
+   python post.py frames/desktop ../../public/scroll/shabaka-v3/desktop-hd --vignette 0.25 --quality 86
+   python post.py frames/desktop ../../public/scroll/shabaka-v3/desktop --width 1600 --vignette 0.25 --quality 86
+   python post.py frames/mobile ../../public/scroll/shabaka-v3/mobile --vignette 0.25 --quality 84
    ```
 
 ### Keeping it sharp
