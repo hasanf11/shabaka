@@ -11,11 +11,11 @@ import { localePath, type Locale } from "@/lib/i18n";
 const FRAMES = {
   // 1600 px frames, or the 2560 px originals on wide and high-density screens
   desktop: {
-    src: "/scroll/shabaka-v5/desktop",
+    src: "/scroll/shabaka-v4/desktop",
     count: 150,
-    hd: { src: "/scroll/shabaka-v5/desktop-hd", minWidth: 1760 },
+    hd: { src: "/scroll/shabaka-v4/desktop-hd", minWidth: 1760 },
   },
-  mobile: { src: "/scroll/shabaka-v5/mobile", count: 150, step: 2 },
+  mobile: { src: "/scroll/shabaka-v4/mobile", count: 150, step: 2 },
 };
 
 /**
@@ -165,7 +165,7 @@ export function Scroll3D({
           >
             <div
               data-seq-bar
-              className="h-full origin-left scale-x-0 bg-silver-100 rtl:origin-right"
+              className="h-full origin-left scale-x-0 bg-brand-400 rtl:origin-right"
             />
           </div>
         </div>

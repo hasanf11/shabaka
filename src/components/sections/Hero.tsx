@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Icon, WhatsAppIcon } from "@/components/icons";
-import ShinyText from "@/components/reactbits/ShinyText";
 import { LinkButton } from "@/components/ui/Button";
 import { Orbit } from "@/components/ui/Orbit";
 import { RotatingWords } from "@/components/ui/RotatingWords";
@@ -28,7 +27,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-glow opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-glow" />
             </span>
-            <ShinyText text={hero.eyebrow} color="#d3dce8" shineColor="#ffffff" speed={3} className="text-xs font-medium tracking-wide sm:text-sm" />
+            <span className="text-xs font-medium tracking-wide text-brand-200 sm:text-sm">{hero.eyebrow}</span>
           </div>
 
           <h1 className="hero-in [--d:80ms] mt-6 font-display text-[2.35rem] leading-[1.08] font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.6rem] rtl:leading-[1.3] rtl:tracking-normal">

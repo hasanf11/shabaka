@@ -25,7 +25,7 @@ export function BrowserBar({ host }: { host: string }) {
 }
 
 const frame =
-  "overflow-hidden rounded-[14px] border border-brand-200/15 bg-ink-850 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7),0_0_0_1px_rgb(211_220_232/0.05)]";
+  "overflow-hidden rounded-[14px] border border-brand-200/15 bg-ink-850 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7),0_0_0_1px_rgb(150_214_255/0.05)]";
 
 /** Browser frame with the homepage screenshot (first screen). */
 export function BrowserMockup({ slug, name, host, className = "", priority = false }: Shot & { host: string; className?: string; priority?: boolean }) {

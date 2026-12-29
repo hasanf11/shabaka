@@ -21,7 +21,7 @@ export function PageHero({
     <section className="relative isolate overflow-hidden pt-[var(--header-h)]">
       <div aria-hidden="true" className="absolute inset-0 -z-10 grid-bg opacity-60 mask-fade-b" />
       <div aria-hidden="true" className="absolute -top-40 left-1/2 -z-10 h-[30rem] w-[56rem] max-w-[150vw] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[110px]" />
-      <div aria-hidden="true" className="absolute top-[var(--header-h)] right-0 left-0 -z-10 h-px bg-[linear-gradient(90deg,transparent,rgb(194_205_219/0.25),transparent)]" />
+      <div aria-hidden="true" className="absolute top-[var(--header-h)] right-0 left-0 -z-10 h-px bg-[linear-gradient(90deg,transparent,rgb(94_192_255/0.25),transparent)]" />
       <div className="container-x pt-10 pb-14 sm:pt-14 md:pb-20">
         <div className="hero-in">
           <Breadcrumbs items={crumbs} label={breadcrumbLabel} />

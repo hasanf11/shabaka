@@ -149,7 +149,7 @@ export function Preloader({
               cy="50"
               r="50"
               fill="none"
-              stroke="rgb(211 220 232 / 0.08)"
+              stroke="rgb(150 214 255 / 0.08)"
               strokeWidth="0.7"
             />
             <circle
@@ -158,13 +158,13 @@ export function Preloader({
               cy="50"
               r="50"
               fill="none"
-              stroke="#f4f7fb"
+              stroke="#2fa9f5"
               strokeWidth="1.1"
               strokeLinecap="round"
               pathLength={100}
               strokeDasharray="100 100"
               strokeDashoffset="100"
-              className="[filter:drop-shadow(0_0_4px_rgb(238_243_249/0.8))]"
+              className="[filter:drop-shadow(0_0_4px_rgb(72_227_250/0.8))]"
             />
           </svg>
         </Orbit>

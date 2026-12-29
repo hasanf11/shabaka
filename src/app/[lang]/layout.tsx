@@ -114,7 +114,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body id="top" className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-full bg-silver-50 px-4 py-2 text-sm font-medium text-ink-950 focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+          className="sr-only z-[60] rounded-full bg-brand-500 px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
         >
           {dict.nav.skip}
         </a>

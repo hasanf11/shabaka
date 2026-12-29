@@ -13,7 +13,7 @@ export function StoreFeatures({ groups }: { groups: FeatureGroup[] }) {
                 {String(groupIndex + 1).padStart(2, "0")}
               </span>
               <div className="mt-4 flex items-center gap-3">
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand-200/15 bg-ink-700 text-white">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-[0_12px_30px_-10px_rgb(47_169_245/0.8)]">
                   <Icon name={group.icon} className="size-6" strokeWidth={1.7} />
                 </span>
                 <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">{group.title}</h3>

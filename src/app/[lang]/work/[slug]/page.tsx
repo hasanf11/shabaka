@@ -180,7 +180,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
               <span className="mt-1 block font-display text-3xl font-semibold text-white">{next.name}</span>
               <span className="mt-1 block text-sm text-silver-300">{next.type}</span>
             </span>
-            <span className="inline-flex size-14 items-center justify-center self-end rounded-full border border-brand-200/20 text-white transition-colors group-hover:bg-silver-50 group-hover:text-ink-950 sm:self-auto">
+            <span className="inline-flex size-14 items-center justify-center self-end rounded-full border border-brand-200/20 text-white transition-colors group-hover:bg-brand-500 sm:self-auto">
               <Arrow className="size-5" aria-hidden="true" />
             </span>
           </Link>

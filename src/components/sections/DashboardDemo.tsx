@@ -217,13 +217,13 @@ export function DashboardDemo({ t }: { t: DashboardText }) {
   }));
 
   return (
-    <div className="relative overflow-hidden rounded-[24px] border border-brand-200/15 bg-ink-900/80 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.8),0_0_0_1px_rgb(211_220_232/0.04)] backdrop-blur-xl">
+    <div className="relative overflow-hidden rounded-[24px] border border-brand-200/15 bg-ink-900/80 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.8),0_0_0_1px_rgb(150_214_255/0.04)] backdrop-blur-xl">
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 start-1/3 h-72 w-[40rem] max-w-full rounded-full bg-brand-500/15 blur-3xl" />
 
       {/* Top bar */}
       <div className="relative flex items-center justify-between gap-3 border-b border-brand-200/10 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-brand-200/15 bg-ink-700 text-white">
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white">
             <LayoutDashboard className="size-4" aria-hidden="true" />
           </span>
           <span className="truncate font-display text-sm font-semibold text-white">{t.storeName}</span>
@@ -280,7 +280,7 @@ export function DashboardDemo({ t }: { t: DashboardText }) {
                           onClick={() => setPeriod(p)}
                           className={`relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 ${period === p ? "text-white" : "text-silver-300 hover:text-white"}`}
                         >
-                          {period === p ? <motion.span layoutId="dash-period" className="absolute inset-0 rounded-full bg-ink-600" transition={{ type: "spring", stiffness: 420, damping: 34 }} /> : null}
+                          {period === p ? <motion.span layoutId="dash-period" className="absolute inset-0 rounded-full bg-brand-500/80" transition={{ type: "spring", stiffness: 420, damping: 34 }} /> : null}
                           <span className="relative">{t.periods[p]}</span>
                         </button>
                       ))}
@@ -312,7 +312,7 @@ export function DashboardDemo({ t }: { t: DashboardText }) {
                             onPointerLeave={() => setHovered(null)}
                           >
                             <motion.div
-                              className={`w-full rounded-t-[4px] ${hovered === i ? "bg-white" : "bg-silver-300"}`}
+                              className={`w-full rounded-t-[4px] ${hovered === i ? "bg-brand-200" : "bg-brand-400"}`}
                               initial={{ height: 0 }}
                               animate={{ height: `${(value / max) * 100}%` }}
                               transition={{ duration: 0.6, delay: i * 0.012, ease: [0.16, 1, 0.3, 1] }}
@@ -351,7 +351,7 @@ export function DashboardDemo({ t }: { t: DashboardText }) {
                             </div>
                             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-700/60">
                               <motion.div
-                                className="h-full rounded-full bg-silver-200"
+                                className="h-full rounded-full bg-brand-400"
                                 initial={{ width: 0 }}
                                 animate={{ width: `${(item.units / series.best[0].units) * 100}%` }}
                                 transition={{ duration: 0.7, delay: 0.1 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
@@ -506,7 +506,7 @@ export function DashboardDemo({ t }: { t: DashboardText }) {
                   <ul className="grid gap-3 sm:grid-cols-2">
                     {customers.map((c) => (
                       <li key={c.name} className="flex items-center gap-3 rounded-2xl border border-brand-200/10 bg-ink-850/60 p-3.5">
-                        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-brand-200/15 bg-ink-700 text-sm font-semibold text-white">
+                        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">
                           {c.name
                             .split(" ")
                             .map((part) => part.charAt(0))
@@ -566,7 +566,7 @@ export function DashboardDemo({ t }: { t: DashboardText }) {
                         aria-describedby={emailError ? "demo-email-error" : undefined}
                         className="h-10 min-w-0 flex-1 rounded-full border border-brand-200/15 bg-ink-950/50 px-4 text-sm text-white placeholder:text-silver-500 focus:border-brand-300/50 focus:outline-none"
                       />
-                      <button type="submit" className="h-10 rounded-full bg-silver-50 px-5 text-sm font-medium text-ink-950 transition-colors hover:bg-white">
+                      <button type="submit" className="h-10 rounded-full bg-brand-500 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-400">
                         {t.subscribeButton}
                       </button>
                     </div>
