@@ -3,11 +3,11 @@
 The 3D scroll sections are frame sequences played on a `<canvas>` as the visitor scrolls
 (`src/components/ui/ScrollSequence.tsx`). Frames live in versioned folders under
 `public/scroll/` and are cached forever, so **a new render goes in a new folder**
-(`shabaka-v3`…) and the component's path is updated.
+(`shabaka-v4`…) and the component's path is updated.
 
 | Sequence | Where | Made with | Frames |
 |---|---|---|---|
-| `shabaka-v3` | Home page, after the hero | Blender (Cycles): `scene.py` | 150 desktop (1600×900, and 2560×1440 in `desktop-hd`), 76 phone (1080×1920) |
+| `shabaka-v4` | Home page, after the hero | Blender (Cycles): `scene.py` | 150 desktop (1600×900, and 2560×1440 in `desktop-hd`), 76 phone (1080×1920) |
 | `mwm-interior-v2` | MWM Interior case study | Recorded from the live site: `capture.mjs` | 120 desktop (1600×1000), 61 phone (780×1688) |
 | `kem-engineering-v2` | KEM Engineering case study | Recorded from the finished site: `capture-kem.mjs` | 120 desktop (1600×1000), 61 phone (780×1688) |
 
@@ -39,9 +39,9 @@ Everything (models, materials, lights, camera, animation) is built by the script
 3. Finish and encode (vignette, WebP):
 
    ```bash
-   python post.py frames/desktop ../../public/scroll/shabaka-v3/desktop-hd --vignette 0.25 --quality 86
-   python post.py frames/desktop ../../public/scroll/shabaka-v3/desktop --width 1600 --vignette 0.25 --quality 86
-   python post.py frames/mobile ../../public/scroll/shabaka-v3/mobile --vignette 0.25 --quality 84
+   python post.py frames/desktop ../../public/scroll/shabaka-v4/desktop-hd --vignette 0.25 --quality 86
+   python post.py frames/desktop ../../public/scroll/shabaka-v4/desktop --width 1600 --vignette 0.25 --quality 86
+   python post.py frames/mobile ../../public/scroll/shabaka-v4/mobile --vignette 0.25 --quality 84
    ```
 
 ### Keeping it sharp
