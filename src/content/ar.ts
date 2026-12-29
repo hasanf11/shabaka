@@ -666,7 +666,7 @@ export const ar: Dictionary = {
     business: "اسم العمل",
     businessPlaceholder: "شركتك أو علامتك",
     link: "رابط الموقع أو إنستغرام",
-    linkPlaceholder: "example.com or @yourpage",
+    linkPlaceholder: "site.com or @page",
     focus: "ماذا تريد أن تحسّن؟",
     focusOptions: ["الموقع", "المتجر الإلكتروني", "الظهور على غوغل", "أودو أو الأنظمة", "لست متأكدًا بعد"],
     submit: "اطلب تدقيقي المجاني",

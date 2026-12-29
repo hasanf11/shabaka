@@ -14,6 +14,8 @@ type Props = { t: Dictionary["leadForm"] } & (
   | { kind: "audit"; copy: Dictionary["audit"] }
 );
 type Values = Partial<Record<LeadField, string>>;
+/** Two fields side by side: labels, inputs and errors share rows, so a label that wraps never pushes its input out of line. */
+const PAIR = "grid gap-5 sm:grid-cols-2 sm:gap-y-0 sm:*:row-span-3 sm:*:grid sm:*:grid-rows-subgrid [&_label]:self-end";
 type Status = "idle" | "sending" | "sent" | "failed";
 
 /**
@@ -111,7 +113,7 @@ export function LeadForm(props: Props) {
 
   const field = (key: LeadField, placeholder: string, required: boolean, extra: React.ComponentProps<"input"> = {}) => (
     <div>
-      <label htmlFor={`${id}-${key}`} className="text-sm font-medium text-silver-100">
+      <label htmlFor={`${id}-${key}`} className="block text-sm font-medium text-silver-100">
         {label(key, required)}
       </label>
       <input id={`${id}-${key}`} name={key} required={required} value={values[key] ?? ""} onChange={(e) => set(key, e.target.value)} placeholder={placeholder} className={inputClass(key)} {...aria(key)} {...extra} />
@@ -172,7 +174,7 @@ export function LeadForm(props: Props) {
         </>
       ) : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className={PAIR}>
             {field("business", props.copy.businessPlaceholder, true, { autoComplete: "organization" })}
             {field("link", props.copy.linkPlaceholder, false, { dir: "ltr", inputMode: "url", autoCapitalize: "none", className: `${inputClass("link")} rtl:text-right` })}
           </div>
@@ -180,14 +182,14 @@ export function LeadForm(props: Props) {
         </>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={PAIR}>
         {field("name", t.namePlaceholder, true, { autoComplete: "name" })}
         {field("phone", t.phonePlaceholder, true, { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", className: `${inputClass("phone")} rtl:text-right` })}
       </div>
       {field("email", t.emailPlaceholder, false, { type: "email", inputMode: "email", autoComplete: "email", dir: "ltr", className: `${inputClass("email")} rtl:text-right` })}
       {props.kind === "booking" ? (
         <div>
-          <label htmlFor={`${id}-message`} className="text-sm font-medium text-silver-100">
+          <label htmlFor={`${id}-message`} className="block text-sm font-medium text-silver-100">
             {label("message", false)}
           </label>
           <textarea id={`${id}-message`} name="message" rows={3} value={values.message ?? ""} onChange={(e) => set("message", e.target.value)} placeholder={props.copy.notesPlaceholder} className={`${inputClass("message")} resize-y`} />
