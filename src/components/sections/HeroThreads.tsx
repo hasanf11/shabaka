@@ -6,15 +6,16 @@ import { useEffect, useState } from "react";
 // The WebGL threads are decoration: keep them out of the first JS bundle.
 const WebThreads = dynamic(() => import("@/components/reactbits/WebThreads"), { ssr: false });
 
-/** React Bits WebThreads background, tuned to the Shabaka logo colors. */
+/**
+ * React Bits WebThreads background, tuned to the Shabaka logo colors. Phones get a still
+ * picture of it: drawing it live there costs battery and smoothness for little effect.
+ */
 export function HeroThreads({ className = "", intensity = 1 }: { className?: string; intensity?: number }) {
-  // null until we know the screen size, so the canvas starts once with the
-  // right settings instead of starting with desktop ones and restarting.
-  const [mobile, setMobile] = useState<boolean | null>(null);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const update = () => setMobile(query.matches);
+    const query = window.matchMedia("(min-width: 768px)");
+    const update = () => setLive(query.matches);
     // Start after the page has loaded and the main thread is free, so the
     // shader compile never competes with the first paint and hydration.
     const start = () => {
@@ -39,27 +40,28 @@ export function HeroThreads({ className = "", intensity = 1 }: { className?: str
 
   return (
     <div aria-hidden="true" className={`pointer-events-none ${className}`}>
-      {mobile !== null && (
+      <div className="absolute inset-0 bg-[url(/threads-mobile.webp)] bg-cover bg-top bg-no-repeat md:hidden" />
+      {live && (
         <WebThreads
           colors={["#1270bb", "#2fa9f5", "#48e3fa", "#96d6ff"]}
           coreColor="#e8f6ff"
-          threadCount={mobile ? 5 : 7}
+          threadCount={7}
           speed={0.12}
           frequency={4}
-          spread={mobile ? 0.26 : 0.2}
+          spread={0.2}
           taper={0.9}
-          position={mobile ? 0.78 : 0.6}
-          angle={mobile ? -12 : -8}
+          position={0.6}
+          angle={-8}
           glow={0.01 * intensity}
           brightness={0.3 * intensity}
           thickness={0.75}
-          opacity={mobile ? 0.55 : 0.85}
+          opacity={0.85}
           depth={0.4}
           pulses={0.6}
           grain={0.03}
-          mouseInteraction={!mobile}
+          mouseInteraction
           pulseOnClick={false}
-          dpr={mobile ? 1 : 1.75}
+          dpr={1.75}
         />
       )}
     </div>

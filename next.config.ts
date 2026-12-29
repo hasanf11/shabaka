@@ -1,20 +1,23 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
+/** Google Analytics (loaded only with the visitor's consent) is allowed only when it is set up. */
+const hasAnalytics = Boolean(process.env.NEXT_PUBLIC_GA_ID);
+const ga = hasAnalytics ? " https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
 
 /**
  * Content Security Policy.
- * The site loads nothing from third parties: fonts, images and scripts are all
- * self-hosted, so the policy can stay tight. Next.js needs inline scripts for
+ * Fonts, images and scripts are all self-hosted, so the policy can stay tight. The one
+ * exception is Google Analytics, when NEXT_PUBLIC_GA_ID is set. Next.js needs inline scripts for
  * hydration data, and dev mode needs eval for fast refresh.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${hasAnalytics ? " https://*.googletagmanager.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${ga}`,
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self'${ga}${isDev ? " ws: wss:" : ""}`,
   "media-src 'self'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

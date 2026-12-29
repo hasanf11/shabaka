@@ -32,9 +32,6 @@ export function ServicesGrid({ locale, dict }: { locale: Locale; dict: Dictionar
                   <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand-200/15 bg-[linear-gradient(180deg,rgb(47_169_245/0.25),rgb(18_112_187/0.1))] text-brand-200">
                     <Icon name={service.icon} className="size-6" strokeWidth={1.6} />
                   </span>
-                  {service.slug === "ecommerce" ? (
-                    <span className="rounded-full border border-glow/30 bg-glow/10 px-3 py-1 text-xs font-medium text-glow">{dict.common.featured}</span>
-                  ) : null}
                 </div>
                 <h3 className="mt-6 font-display text-xl font-semibold text-white sm:text-2xl">{service.name}</h3>
                 <p className="mt-3 leading-relaxed text-silver-300">{service.short}</p>

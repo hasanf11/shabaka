@@ -1,7 +1,8 @@
+import { cleanField, isBookableDate, isEmail, isPhone, LEAD_LIMITS, type LeadField, type LeadKind } from "@/lib/leads";
 import { site } from "@/lib/site";
 
 /**
- * Receives the contact form and emails it to the business inbox through Resend
+ * Receives the website forms (contact, consultation, free audit) and emails it to the business inbox through Resend
  * (https://resend.com). Railway blocks outgoing SMTP on its smaller plans, so the
  * mail goes out over Resend's HTTPS API instead.
  *
@@ -11,8 +12,28 @@ import { site } from "@/lib/site";
  * - CONTACT_FROM_EMAIL  optional, defaults to "Shabaka Website <website@<site domain>>". The domain must be verified in Resend.
  */
 
-const LIMITS = { name: 80, phone: 20, email: 120, service: 80, budget: 80, message: 1500 } as const;
-type Field = keyof typeof LIMITS;
+/** What each form contains: the email rows, in order, and its subject. */
+const FORMS: Record<LeadKind, { title: string; subject: (f: Fields) => string; rows: [LeadField, string][]; valid: (f: Fields) => boolean }> = {
+  contact: {
+    title: "New message from the website",
+    subject: (f) => `New inquiry: ${f.service} | ${f.name}`,
+    rows: [["service", "Service"], ["budget", "Budget"]],
+    valid: (f) => f.service.length > 0 && f.message.length >= 10,
+  },
+  booking: {
+    title: "New consultation request",
+    subject: (f) => `Consultation request: ${f.date} | ${f.name}`,
+    rows: [["topic", "Topic"], ["date", "Preferred day"], ["time", "Preferred time"]],
+    valid: (f) => f.topic.length > 0 && f.time.length > 0 && isBookableDate(f.date),
+  },
+  audit: {
+    title: "New free audit request",
+    subject: (f) => `Free audit request: ${f.business} | ${f.name}`,
+    rows: [["business", "Business"], ["link", "Website or Instagram"], ["focus", "Wants to improve"]],
+    valid: (f) => f.business.length >= 2,
+  },
+};
+type Fields = Record<LeadField, string>;
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -27,11 +48,6 @@ function rateLimited(key: string) {
     for (const [k, times] of hits) if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
   }
   return recent.length > MAX_PER_WINDOW;
-}
-
-function clean(value: unknown, max: number) {
-  if (typeof value !== "string") return "";
-  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max);
 }
 
 /** For single-line values such as the subject: no line breaks allowed. */
@@ -77,18 +93,14 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: real visitors never see or fill this field.
-  if (clean(data.website, 200)) return json(200, { ok: true });
+  if (cleanField(data.website, 200)) return json(200, { ok: true });
 
-  const f = Object.fromEntries((Object.keys(LIMITS) as Field[]).map((k) => [k, clean(data[k], LIMITS[k])])) as Record<Field, string>;
-  const phoneDigits = f.phone.replace(/\D/g, "");
-  const valid =
-    f.name.length >= 2 &&
-    /^\+?[0-9\s\-()]{7,20}$/.test(f.phone) &&
-    phoneDigits.length >= 7 &&
-    (!f.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) &&
-    f.service.length > 0 &&
-    f.message.length >= 10;
-  if (!valid) return json(400, { error: "invalid" });
+  // The contact form does not name itself.
+  const kind = data.kind ?? "contact";
+  if (typeof kind !== "string" || !Object.hasOwn(FORMS, kind)) return json(400, { error: "invalid" });
+  const form = FORMS[kind as LeadKind];
+  const f = Object.fromEntries((Object.keys(LEAD_LIMITS) as LeadField[]).map((k) => [k, cleanField(data[k], LEAD_LIMITS[k])])) as Fields;
+  if (f.name.length < 2 || !isPhone(f.phone) || (f.email && !isEmail(f.email)) || !form.valid(f)) return json(400, { error: "invalid" });
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -104,17 +116,20 @@ export async function POST(request: Request) {
     ["Name", f.name],
     ["Phone", f.phone],
     ["Email", f.email || "(not given)"],
-    ["Service", f.service],
-    ["Budget", f.budget || "(not given)"],
+    ...form.rows.map(([key, label]): [string, string] => [label, f[key] || "(not given)"]),
   ];
-  const text = [...rows.map(([k, v]) => `${k}: ${v}`), "", "Message:", f.message].join("\n");
+  const text = [...rows.map(([k, v]) => `${k}: ${v}`), ...(f.message ? ["", "Message:", f.message] : [])].join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#111">
-<h2 style="margin:0 0 12px">New message from the website</h2>
+<h2 style="margin:0 0 12px">${form.title}</h2>
 <table style="border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#555">${k}</td><td style="padding:4px 0"><strong>${escapeHtml(v)}</strong></td></tr>`)
     .join("")}</table>
-<p style="margin:16px 0 4px;color:#555">Message:</p>
-<div style="white-space:pre-wrap;border-left:3px solid #2f6fed;padding:8px 12px;background:#f5f7fb" dir="auto">${escapeHtml(f.message)}</div>
+${
+    f.message
+      ? `<p style="margin:16px 0 4px;color:#555">Message:</p>
+<div style="white-space:pre-wrap;border-left:3px solid #2f6fed;padding:8px 12px;background:#f5f7fb" dir="auto">${escapeHtml(f.message)}</div>`
+      : ""
+  }
 <p style="margin-top:16px;color:#888;font-size:13px">Reply directly to this email to answer ${f.email ? escapeHtml(f.email) : "the client (they did not leave an email, use their phone number)"}.</p>
 </div>`;
 
@@ -126,7 +141,7 @@ export async function POST(request: Request) {
         from,
         to: [to],
         ...(f.email ? { reply_to: f.email } : {}),
-        subject: oneLine(`New inquiry: ${f.service} | ${f.name}`),
+        subject: oneLine(form.subject(f)),
         text,
         html,
       }),

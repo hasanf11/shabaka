@@ -50,6 +50,8 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
   if (!service) notFound();
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight;
   const isStore = service.slug === "ecommerce";
+  // our client projects are websites; the store and booking work so far is our own concepts
+  const workKind = service.slug === "websites" ? "client" : isStore ? "concept" : null;
   const others = dict.services.filter((s) => s.slug !== service.slug);
   const url = absoluteUrl(localePath(locale, `/services/${service.slug}`));
 
@@ -63,7 +65,7 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
           description: service.metaDescription,
           serviceType: service.name,
           url,
-          areaServed: "Worldwide",
+          areaServed: [{ "@type": "Country", name: "Lebanon" }, "Worldwide"],
           availableLanguage: ["en", "ar"],
           provider: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name },
         }}
@@ -90,8 +92,8 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
             <WhatsAppIcon size={18} />
             {dict.common.startProject}
           </ExternalButton>
-          <LinkButton href={localePath(locale, "/work")} variant="secondary" size="lg" className="w-full sm:w-auto">
-            {dict.common.seeWork}
+          <LinkButton href={localePath(locale, "/consultation")} variant="secondary" size="lg" className="w-full sm:w-auto">
+            {dict.common.bookCall}
           </LinkButton>
         </div>
       </PageHero>
@@ -154,12 +156,16 @@ async function ServiceContent({ params }: Pick<PageProps<"/[lang]/services/[slug
         </div>
       </section>
 
-      {service.slug === "ecommerce" || service.slug === "websites" ? (
+      {workKind ? (
         <section className="section">
           <div className="container-x">
-            <SectionHeading eyebrow={dict.home.work.eyebrow} title={dict.home.work.title} subtitle={dict.home.work.subtitle} />
+            {workKind === "client" ? (
+              <SectionHeading eyebrow={dict.home.work.eyebrow} title={dict.home.work.title} subtitle={dict.home.work.subtitle} />
+            ) : (
+              <SectionHeading title={dict.workPage.groups.concept.title} subtitle={dict.workPage.groups.concept.text} />
+            )}
             <div className="mt-14">
-              <WorkShowcase locale={locale} dict={dict} limit={service.slug === "ecommerce" ? 2 : undefined} />
+              <WorkShowcase locale={locale} dict={dict} kind={workKind} />
             </div>
           </div>
         </section>

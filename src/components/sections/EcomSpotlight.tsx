@@ -60,8 +60,8 @@ export function EcomSpotlight({ locale, dict }: { locale: Locale; dict: Dictiona
             </span>
             <div className="text-xs">
               <p className="font-semibold text-white">{d.kpis.revenue}</p>
-              <p className="text-emerald-300" dir="ltr">
-                +18.2%
+              <p className="text-silver-300">
+                {d.periods.week}, {d.periods.month}, {d.periods.year}
               </p>
             </div>
           </div>
@@ -77,6 +77,7 @@ export function EcomSpotlight({ locale, dict }: { locale: Locale; dict: Dictiona
               </p>
             </div>
           </div>
+          <p className="absolute inset-x-0 -bottom-9 text-center text-xs text-silver-400">{d.demoNote}</p>
         </Reveal>
       </div>
     </section>

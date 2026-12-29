@@ -1,6 +1,7 @@
 import { ArrowUp, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { CookieSettings } from "@/components/layout/Analytics";
 import { Wordmark } from "@/components/ui/Wordmark";
 import type { Dictionary } from "@/content";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -14,6 +15,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { href: localePath(locale), label: common.home },
     { href: localePath(locale, "/work"), label: nav.work },
     { href: localePath(locale, "/about"), label: nav.about },
+    { href: localePath(locale, "/free-audit"), label: nav.audit },
+    { href: localePath(locale, "/consultation"), label: dict.booking.eyebrow },
     { href: localePath(locale, "/faq"), label: nav.faq },
     { href: localePath(locale, "/contact"), label: nav.contact },
   ];
@@ -100,13 +103,14 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <p>
             &copy; {year} {site.name}. {footer.rights}
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
             <Link href={localePath(locale, "/privacy")} className="transition-colors hover:text-white">
               {footer.privacy}
             </Link>
             <Link href={localePath(locale, "/terms")} className="transition-colors hover:text-white">
               {footer.terms}
             </Link>
+            <CookieSettings label={dict.consent.change} />
             <a href="#top" className="inline-flex items-center gap-1 transition-colors hover:text-white">
               <ArrowUp className="size-3.5" aria-hidden="true" />
               {footer.backToTop}

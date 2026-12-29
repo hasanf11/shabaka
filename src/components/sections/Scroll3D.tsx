@@ -39,7 +39,7 @@ export function Scroll3D({
 
   return (
     <>
-      {/* loading screen until every frame is in, so the animation plays smoothly from the start */}
+      {/* a short loading screen while the first frames arrive; the rest load in the background */}
       <Preloader label={t.loading} />
       <ScrollSequence
         preload
@@ -139,7 +139,7 @@ export function Scroll3D({
                 {t.finalText}
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <LinkButton href={localePath(locale, "/contact")} size="lg">
+                <LinkButton href={localePath(locale, "/consultation")} size="lg">
                   {t.primary}
                   <Arrow className="size-4" aria-hidden="true" />
                 </LinkButton>

@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { WhatsAppIcon } from "@/components/icons";
-import CountUp from "@/components/reactbits/CountUp";
+import { Icon, WhatsAppIcon } from "@/components/icons";
 import ShinyText from "@/components/reactbits/ShinyText";
 import { LinkButton } from "@/components/ui/Button";
 import { Orbit } from "@/components/ui/Orbit";
@@ -11,7 +10,7 @@ import { whatsappLink } from "@/lib/site";
 import { HeroThreads } from "./HeroThreads";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
-  const { hero, stats } = dict.home;
+  const { hero, assurances } = dict.home;
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight;
 
   return (
@@ -32,9 +31,8 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <ShinyText text={hero.eyebrow} color="#96d6ff" shineColor="#ffffff" speed={3} className="text-xs font-medium tracking-wide sm:text-sm" />
           </div>
 
-          <h1 className="hero-in [--d:80ms] mt-6 font-display text-[2.6rem] leading-[1.04] font-semibold tracking-tight text-white sm:text-6xl lg:text-[4.4rem] rtl:leading-[1.25] rtl:tracking-normal">
+          <h1 className="hero-in [--d:80ms] mt-6 font-display text-[2.35rem] leading-[1.08] font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.6rem] rtl:leading-[1.3] rtl:tracking-normal">
             {hero.titleLead} <span className="text-gradient">{hero.titleAccent}</span>
-            <br className="hidden sm:block" /> <span className="text-silver">{hero.titleTail}</span>
           </h1>
 
           <div className="hero-in [--d:160ms] mt-6 flex items-center gap-3 font-display text-lg text-silver-200 sm:text-xl">
@@ -45,7 +43,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <p className="hero-in [--d:220ms] mt-6 max-w-xl text-base leading-relaxed text-silver-300 sm:text-lg">{hero.subtitle}</p>
 
           <div className="hero-in [--d:300ms] mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <LinkButton href={localePath(locale, "/contact")} size="lg" className="w-full sm:w-auto">
+            <LinkButton href={localePath(locale, "/consultation")} size="lg" className="w-full sm:w-auto">
               {hero.primary}
               <Arrow className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
             </LinkButton>
@@ -85,22 +83,21 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
       </div>
 
-      {/* Stats */}
+      {/* What every client gets */}
       <div className="container-x pb-16 lg:pb-24">
-        <dl className="glass grid grid-cols-2 overflow-hidden rounded-3xl md:grid-cols-4">
-          {stats.map((stat, index) => (
-            <div
-              key={stat.label}
-              className={`flex flex-col gap-1.5 p-5 sm:p-7 ${index % 2 === 1 ? "border-s border-brand-200/10" : ""} ${index > 1 ? "border-t border-brand-200/10 md:border-t-0" : ""} ${index === 2 ? "md:border-s" : ""}`}
-            >
-              <dt className="order-2 text-xs leading-snug text-silver-300 sm:text-sm">{stat.label}</dt>
-              <dd className="order-1 font-display text-3xl font-semibold text-white sm:text-4xl" dir="ltr">
-                <CountUp to={stat.value} duration={2.2} className="tabular-nums" />
-                <span className="text-brand-300">{stat.suffix}</span>
-              </dd>
-            </div>
+        <ul className="grid gap-px overflow-hidden rounded-3xl border border-brand-200/10 bg-brand-200/10 sm:grid-cols-2 lg:grid-cols-4">
+          {assurances.map((item) => (
+            <li key={item.title} className="flex items-start gap-3.5 bg-ink-900 p-5 sm:p-6">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-400/15 text-brand-200">
+                {item.icon ? <Icon name={item.icon} className="size-5" strokeWidth={1.7} /> : null}
+              </span>
+              <span>
+                <span className="block font-display font-semibold text-white">{item.title}</span>
+                <span className="mt-1 block text-sm leading-snug text-silver-300">{item.text}</span>
+              </span>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   );

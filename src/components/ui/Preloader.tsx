@@ -9,18 +9,22 @@ let finishedOnce = false;
 
 /**
  * Full-screen loading screen with the SHABAKA orbit. A ring around the globe fills
- * while the frames of the 3D scroll sequence (`<ScrollSequence preload>`) download,
+ * while the first frames of the 3D scroll sequence (`<ScrollSequence preload>`) download,
  * then the screen fades away and the page can scroll.
  *
- * It waits for every frame, however long that takes (a frame that fails to load
- * counts as done, so it cannot hang on an error).
+ * It waits only for the first coarse pass (enough for the animation to work from start to
+ * end), and never past `maxWait` after the page was opened. The other frames keep loading
+ * in the background while the visitor reads the first screen.
  */
 export function Preloader({
   label,
-  minShow = 900,
+  minShow = 500,
+  maxWait = 2800,
 }: {
   label: string;
   minShow?: number;
+  /** Milliseconds since the page was opened, not since this script started. */
+  maxWait?: number;
 }) {
   // the same on the server and at hydration (a fresh page always shows it); only a
   // client-side return to the page reads true
@@ -56,15 +60,15 @@ export function Preloader({
 
     const read = () => {
       const loaded = Number(section?.dataset.seqLoaded ?? 0);
-      const total = Number(section?.dataset.seqTotal ?? 0);
-      target = total ? loaded / total : 0;
+      const first = Number(section?.dataset.seqFirst ?? 0);
+      target = first ? Math.min(1, loaded / first) : 0;
     };
 
     const finish = () => {
       finishedOnce = true;
       unlock();
       setState("leaving");
-      timer = window.setTimeout(() => setState("gone"), 900);
+      timer = window.setTimeout(() => setState("gone"), 700);
     };
 
     const frame = () => {
@@ -83,10 +87,10 @@ export function Preloader({
         if (pctRef.current) pctRef.current.textContent = `${pct}%`;
         rootRef.current?.setAttribute("aria-valuenow", String(pct));
       }
-      const elapsed = performance.now() - start;
       const ready =
         !section || (shown >= 1 && section.dataset.seqReady === "true");
-      if (ready && elapsed >= minShow) return finish();
+      // performance.now() counts from the moment the page was opened
+      if ((ready && now - start >= minShow) || (now >= maxWait && now - start >= 250)) return finish();
       raf = requestAnimationFrame(frame);
     };
 
@@ -99,7 +103,7 @@ export function Preloader({
       document.removeEventListener("seqprogress", read);
       unlock();
     };
-  }, [minShow]);
+  }, [minShow, maxWait]);
 
   if (state === "gone") return null;
 
@@ -113,7 +117,7 @@ export function Preloader({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={0}
-      className="group/pre fixed inset-0 z-[70] flex flex-col items-center justify-center overflow-hidden bg-ink-950 px-6 transition-[opacity,visibility] duration-[900ms] ease-out-expo data-[state=leaving]:invisible data-[state=leaving]:opacity-0"
+      className="group/pre fixed inset-0 z-[70] flex flex-col items-center justify-center overflow-hidden bg-ink-950 px-6 transition-[opacity,visibility] duration-700 ease-out-expo data-[state=leaving]:invisible data-[state=leaving]:opacity-0"
     >
       {/* without JavaScript nothing would ever hide it */}
       <noscript>
@@ -128,7 +132,7 @@ export function Preloader({
         className="absolute top-1/2 left-1/2 size-[44rem] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/10 blur-[120px]"
       />
 
-      <div className="relative w-[min(64vw,20rem)] transition-transform duration-[900ms] ease-out-expo group-data-[state=leaving]/pre:scale-[1.6]">
+      <div className="relative w-[min(64vw,20rem)] transition-transform duration-700 ease-out-expo group-data-[state=leaving]/pre:scale-[1.6]">
         <Orbit
           sizes="20rem"
           preload

@@ -16,7 +16,7 @@ export type HeaderLabels = {
   ecommerce: string;
   work: string;
   about: string;
-  faq: string;
+  audit: string;
   contact: string;
   cta: string;
   menu: string;
@@ -51,7 +51,7 @@ function HeaderView({ locale, labels, pathname }: Props & { pathname: string | n
     { href: localePath(locale, "/services/ecommerce"), label: labels.ecommerce },
     { href: localePath(locale, "/work"), label: labels.work },
     { href: localePath(locale, "/about"), label: labels.about },
-    { href: localePath(locale, "/faq"), label: labels.faq },
+    { href: localePath(locale, "/free-audit"), label: labels.audit },
     { href: localePath(locale, "/contact"), label: labels.contact },
   ];
 
@@ -153,7 +153,7 @@ function HeaderView({ locale, labels, pathname }: Props & { pathname: string | n
             >
               <span className={target === "ar" ? "font-arabic" : ""}>{labels.switchTo}</span>
             </Link>
-            <Link href={localePath(locale, "/contact")} className={buttonClass("primary", "md", "h-10 max-lg:hidden")}>
+            <Link href={localePath(locale, "/consultation")} className={buttonClass("primary", "md", "h-10 max-lg:hidden")}>
               {labels.cta}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
@@ -219,7 +219,7 @@ function HeaderView({ locale, labels, pathname }: Props & { pathname: string | n
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35, duration: 0.5 }}
               >
-                <Link href={localePath(locale, "/contact")} onClick={() => setOpen(false)} className={buttonClass("primary", "lg", "w-full")}>
+                <Link href={localePath(locale, "/consultation")} onClick={() => setOpen(false)} className={buttonClass("primary", "lg", "w-full")}>
                   {labels.cta}
                 </Link>
                 <div className="grid grid-cols-2 gap-3">

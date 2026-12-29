@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { Process } from "@/components/sections/Process";
+import { Founders } from "@/components/sections/Founders";
 import { FeatureGrid } from "@/components/sections/WhyUs";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -59,6 +60,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </Reveal>
         </div>
       </section>
+
+      <Founders dict={dict} />
 
       <section className="section border-t border-brand-200/10">
         <div className="container-x">

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../globals.css";
+import { Analytics } from "@/components/layout/Analytics";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     creator: site.name,
     publisher: site.name,
     category: "technology",
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
     formatDetection: { telephone: false, email: false, address: false },
     robots: {
       index: true,
@@ -69,7 +71,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         email: site.email,
         telephone: site.phoneE164,
         address: { "@type": "PostalAddress", addressCountry: site.country },
-        areaServed: "Worldwide",
+        areaServed: [{ "@type": "Country", name: "Lebanon" }, "Worldwide"],
+        knowsAbout: ["Web development", "Interactive 3D websites", "E-commerce", "Odoo", "Business system integration", "Mobile apps"],
         knowsLanguage: ["en", "ar"],
         sameAs: [site.instagram],
         contactPoint: [
@@ -122,7 +125,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             ecommerce: dict.nav.ecommerce,
             work: dict.nav.work,
             about: dict.nav.about,
-            faq: dict.nav.faq,
+            audit: dict.nav.audit,
             contact: dict.nav.contact,
             cta: dict.nav.cta,
             menu: dict.nav.menu,
@@ -140,6 +143,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </main>
         <Footer locale={lang} dict={dict} />
         <WhatsAppFab label={dict.common.chatNow} message={dict.contact.messageIntro} />
+        <Analytics t={dict.consent} privacyHref={localePath(lang, "/privacy")} />
         <JsonLd data={organization} />
       </body>
     </html>

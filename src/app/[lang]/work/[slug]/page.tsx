@@ -45,13 +45,14 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
   if (index < 0) notFound();
   const project = dict.projects[index];
   const next = dict.projects[(index + 1) % dict.projects.length];
+  const isConcept = project.kind === "concept";
   const labels = dict.projectPage;
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight;
 
   const facts = [
     { label: labels.type, value: project.type },
     { label: labels.category, value: project.category },
-    { label: labels.website, value: project.host, href: project.url },
+    { label: labels.website, value: project.url ? project.host : (project.status ?? project.host), href: project.url },
   ];
 
   return (
@@ -64,14 +65,14 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
           headline: `${project.name}: ${project.type}`,
           description: project.metaDescription,
           url: absoluteUrl(localePath(locale, `/work/${project.slug}`)),
-          sameAs: project.url,
+          ...(project.url ? { sameAs: project.url } : {}),
           inLanguage: locale,
           creator: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name },
           keywords: project.stack.join(", "),
         }}
       />
       <PageHero
-        eyebrow={project.category}
+        eyebrow={dict.workPage.groups[project.kind].label}
         title={project.name}
         subtitle={project.summary}
         crumbs={[
@@ -80,11 +81,15 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
           { label: project.name, href: localePath(locale, `/work/${project.slug}`) },
         ]}
       >
-        <div className="flex flex-wrap gap-3">
-          <ExternalButton href={project.url} size="lg">
-            {dict.common.visitSite}
-            <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-          </ExternalButton>
+        {isConcept ? <p className="mb-6 max-w-xl rounded-2xl border border-brand-200/15 bg-ink-800/50 px-4 py-3 text-sm text-silver-200">{labels.conceptNote}</p> : null}
+        <div className="flex flex-wrap items-center gap-3">
+          {project.status ? <span className="rounded-full border border-glow/40 bg-glow/10 px-4 py-2 text-sm font-medium text-glow">{project.status}</span> : null}
+          {project.url ? (
+            <ExternalButton href={project.url} data-project={project.slug} size="lg">
+              {dict.common.visitSite}
+              <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            </ExternalButton>
+          ) : null}
           {project.experience ? (
             <a href="#experience" className={buttonClass("secondary", "lg")}>
               {project.experience.eyebrow}
@@ -107,7 +112,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
             <div className="mx-auto mt-8 w-[62%] max-w-[300px] sm:hidden">
               <PhoneShot slug={project.slug} name={project.name} />
             </div>
-            <p className="mt-4 text-center text-xs text-silver-400">{dict.common.previewNote}</p>
+            <p className="mt-4 text-center text-xs text-silver-400">{project.url ? dict.common.previewNote : dict.common.previewNoteOffline}</p>
           </Reveal>
 
           <dl className="mt-12 grid overflow-hidden rounded-3xl border border-brand-200/10 sm:grid-cols-3">
@@ -116,7 +121,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
                 <dt className="text-xs tracking-wide text-silver-400 uppercase rtl:normal-case">{fact.label}</dt>
                 <dd className="mt-2 font-medium text-white">
                   {fact.href ? (
-                    <a href={fact.href} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-flex items-center gap-1 text-brand-300 hover:text-white">
+                    <a href={fact.href} data-project={project.slug} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-flex items-center gap-1 text-brand-300 hover:text-white">
                       {fact.value}
                       <ArrowUpRight className="size-4" aria-hidden="true" />
                     </a>
@@ -136,12 +141,12 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
         <div className="container-x grid gap-4 lg:grid-cols-2">
           <Reveal className="glass rounded-3xl p-7 sm:p-10">
             <span className="font-brand text-sm text-brand-300" dir="ltr">01</span>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">{labels.challenge}</h2>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">{isConcept ? labels.conceptChallenge : labels.challenge}</h2>
             <p className="mt-4 leading-relaxed text-silver-300">{project.challenge}</p>
           </Reveal>
           <Reveal delay={0.08} className="glass rounded-3xl p-7 sm:p-10">
             <span className="font-brand text-sm text-brand-300" dir="ltr">02</span>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">{labels.solution}</h2>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">{isConcept ? labels.conceptSolution : labels.solution}</h2>
             <p className="mt-4 leading-relaxed text-silver-300">{project.solution}</p>
           </Reveal>
         </div>
@@ -149,7 +154,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/work/[slug]">,
 
       <section className="section pt-0!">
         <div className="container-x">
-          <h2 className="font-display text-3xl font-semibold text-white">{labels.features}</h2>
+          <h2 className="font-display text-3xl font-semibold text-white">{isConcept ? labels.conceptFeatures : labels.features}</h2>
           <div className="mt-8">
             <FeatureGrid items={project.features} />
           </div>

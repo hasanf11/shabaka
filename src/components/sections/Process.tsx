@@ -1,5 +1,22 @@
 import { Reveal } from "@/components/ui/Reveal";
 
+/** Three numbered steps side by side (Process shows five on one line). */
+export function Steps({ steps }: { steps: { title: string; text: string }[] }) {
+  return (
+    <ol className="grid gap-4 md:grid-cols-3">
+      {steps.map((step, index) => (
+        <Reveal as="li" key={step.title} delay={index * 0.06} className="rounded-3xl border border-brand-200/10 bg-ink-850/50 p-6 sm:p-7">
+          <span className="font-brand text-sm text-brand-300" dir="ltr">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3 className="mt-4 font-display text-lg font-semibold text-white">{step.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-silver-300">{step.text}</p>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
+
 export function Process({ steps }: { steps: { title: string; text: string }[] }) {
   return (
     <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-5">

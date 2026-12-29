@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import Magnet from "@/components/reactbits/Magnet";
 import { ExternalButton, LinkButton } from "@/components/ui/Button";
@@ -26,8 +26,8 @@ export function CtaBand({ locale, dict }: { locale: Locale; dict: Dictionary }) 
                   {cta.primary}
                 </ExternalButton>
               </Magnet>
-              <LinkButton href={localePath(locale, "/contact")} size="lg" variant="secondary" className="w-full sm:w-auto">
-                <Mail className="size-4" aria-hidden="true" />
+              <LinkButton href={localePath(locale, "/consultation")} size="lg" variant="secondary" className="w-full sm:w-auto">
+                <CalendarCheck className="size-4" aria-hidden="true" />
                 {cta.secondary}
               </LinkButton>
             </div>

@@ -4,7 +4,9 @@ export type Item = { title: string; text: string; icon?: IconName };
 export type QA = { q: string; a: string };
 
 export type ServiceSlug = "websites" | "ecommerce" | "mobile-apps" | "odoo";
-export type ProjectSlug = "mwm-interior" | "arz" | "jadeer-organics" | "gg-group" | "chaletna";
+export type ProjectSlug = "mwm-interior" | "gg-group" | "kem-engineering" | "arz" | "jadeer-organics" | "chaletna";
+/** Built for a real client, or our own idea made to show what we can do. */
+export type ProjectKind = "client" | "concept";
 
 export type Service = {
   slug: ServiceSlug;
@@ -30,21 +32,54 @@ export type ProjectExperience = { eyebrow: string; title: string; text: string; 
 
 export type Project = {
   slug: ProjectSlug;
+  kind: ProjectKind;
   /** Short label shown on the project card, e.g. "3D scroll experience". */
   badge?: string;
   experience?: ProjectExperience;
   name: string;
-  url: string;
+  /** Leave out while the site is not public yet: no live link is shown. */
+  url?: string;
+  /** Shown in the browser bar. */
   host: string;
+  /** e.g. "Launching soon", for a project without a public link. */
+  status?: string;
   category: string;
   type: string;
   summary: string;
   metaDescription: string;
+  /** Client projects: what the client asked for. Concepts: the idea behind it. */
   challenge: string;
   solution: string;
   highlights: string[];
   features: Item[];
   stack: string[];
+};
+
+/** A real quote from a real client, published with their permission. */
+export type Testimonial = { quote: string; name: string; role: string; company: string; project?: ProjectSlug };
+
+export type Founder = { name: string; role: string; bio: string; expertise: string[]; linkedin?: string };
+
+/** One of the three things we are known for, on the home page. */
+export type Expertise = Item & { points: string[]; cta: string; href: string };
+
+/** Text shared by the short lead forms (consultation and audit). */
+export type LeadFormText = {
+  name: string;
+  namePlaceholder: string;
+  phone: string;
+  phonePlaceholder: string;
+  email: string;
+  emailPlaceholder: string;
+  optional: string;
+  required: string;
+  invalidPhone: string;
+  invalidEmail: string;
+  invalidDate: string;
+  sending: string;
+  notSent: string;
+  sendWhatsapp: string;
+  privacyNote: string;
 };
 
 export type FeatureGroup = { id: string; title: string; text: string; icon: IconName; items: Item[] };
@@ -115,6 +150,7 @@ export type Dictionary = {
     work: string;
     about: string;
     faq: string;
+    audit: string;
     contact: string;
     cta: string;
     menu: string;
@@ -127,8 +163,10 @@ export type Dictionary = {
   common: {
     startProject: string;
     seeWork: string;
+    bookCall: string;
     learnMore: string;
     viewCase: string;
+    viewConcept: string;
     visitSite: string;
     whatsapp: string;
     call: string;
@@ -136,13 +174,13 @@ export type Dictionary = {
     instagram: string;
     allServices: string;
     allWork: string;
-    featured: string;
     included: string;
     idealFor: string;
     whatYouGet: string;
     questions: string;
     liveSite: string;
     previewNote: string;
+    previewNoteOffline: string;
     home: string;
     chatNow: string;
   };
@@ -151,14 +189,14 @@ export type Dictionary = {
       eyebrow: string;
       titleLead: string;
       titleAccent: string;
-      titleTail: string;
       rotating: string[];
       subtitle: string;
       primary: string;
       secondary: string;
       points: string[];
     };
-    stats: { value: number; suffix: string; label: string }[];
+    assurances: Item[];
+    expertise: { eyebrow: string; title: string; subtitle: string; items: Expertise[] };
     scroll3d: {
       label: string;
       /** Shown on the loading screen while the frames download. */
@@ -172,10 +210,9 @@ export type Dictionary = {
       primary: string;
       secondary: string;
     };
-    stackTitle: string;
     services: { eyebrow: string; title: string; subtitle: string };
     spotlight: { eyebrow: string; title: string; subtitle: string; bullets: string[]; cta: string };
-    work: { eyebrow: string; title: string; subtitle: string };
+    work: { eyebrow: string; title: string; subtitle: string; more: string };
     dashboard: { eyebrow: string; title: string; subtitle: string };
     why: { eyebrow: string; title: string; subtitle: string; items: Item[] };
     process: { eyebrow: string; title: string; subtitle: string };
@@ -193,9 +230,79 @@ export type Dictionary = {
     demoTitle: string;
     demoSubtitle: string;
   };
-  workPage: { metaTitle: string; metaDescription: string; eyebrow: string; title: string; subtitle: string };
+  workPage: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    groups: Record<ProjectKind, { label: string; title: string; text: string }>;
+  };
   projects: Project[];
-  projectPage: { overview: string; challenge: string; solution: string; features: string; stack: string; next: string; type: string; category: string; website: string };
+  projectPage: {
+    overview: string;
+    challenge: string;
+    solution: string;
+    features: string;
+    conceptChallenge: string;
+    conceptSolution: string;
+    conceptFeatures: string;
+    conceptNote: string;
+    stack: string;
+    next: string;
+    type: string;
+    category: string;
+    website: string;
+  };
+  /** Sections stay hidden while `items` is empty. Only real, approved quotes and facts go here. */
+  testimonials: { eyebrow: string; title: string; subtitle: string; items: Testimonial[] };
+  founders: { eyebrow: string; title: string; subtitle: string; items: Founder[] };
+  leadForm: LeadFormText;
+  audit: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    checksTitle: string;
+    checks: Item[];
+    steps: { title: string; text: string }[];
+    stepsTitle: string;
+    formTitle: string;
+    formText: string;
+    business: string;
+    businessPlaceholder: string;
+    link: string;
+    linkPlaceholder: string;
+    focus: string;
+    focusOptions: string[];
+    submit: string;
+    success: string;
+    messageIntro: string;
+  };
+  booking: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    formTitle: string;
+    formText: string;
+    topic: string;
+    topicOptions: string[];
+    date: string;
+    dateNote: string;
+    time: string;
+    timeOptions: string[];
+    notes: string;
+    notesPlaceholder: string;
+    submit: string;
+    success: string;
+    messageIntro: string;
+    expectTitle: string;
+    expect: string[];
+  };
+  consent: { text: string; accept: string; decline: string; more: string; label: string; change: string };
   process: { title: string; text: string }[];
   about: {
     metaTitle: string;

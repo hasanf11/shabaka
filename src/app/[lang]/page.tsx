@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { AuditSection } from "@/components/sections/AuditSection";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DashboardDemo } from "@/components/sections/DashboardDemo";
 import { EcomSpotlight } from "@/components/sections/EcomSpotlight";
+import { Expertise } from "@/components/sections/Expertise";
 import { FaqList } from "@/components/sections/FaqList";
+import { Founders } from "@/components/sections/Founders";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Scroll3D } from "@/components/sections/Scroll3D";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
-import { TechMarquee } from "@/components/sections/TechMarquee";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { FeatureGrid } from "@/components/sections/WhyUs";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { LinkButton } from "@/components/ui/Button";
@@ -34,7 +37,32 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={locale} dict={dict} />
       <Scroll3D locale={locale} dict={dict} />
-      <TechMarquee title={home.stackTitle} />
+
+      <section className="section" id="expertise">
+        <div className="container-x">
+          <SectionHeading eyebrow={home.expertise.eyebrow} title={home.expertise.title} subtitle={home.expertise.subtitle} />
+          <div className="mt-14">
+            <Expertise locale={locale} dict={dict} />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="work">
+        <div className="container-x">
+          <SectionHeading eyebrow={home.work.eyebrow} title={home.work.title} subtitle={home.work.subtitle} />
+          <div className="mt-14">
+            <WorkShowcase locale={locale} dict={dict} kind="client" />
+          </div>
+          <div className="mt-10 flex justify-center">
+            <LinkButton href={localePath(locale, "/work")} variant="secondary" size="lg" className="max-sm:h-auto! max-sm:py-3.5 max-sm:whitespace-normal">
+              {home.work.more}
+              <Arrow className="size-4 shrink-0" aria-hidden="true" />
+            </LinkButton>
+          </div>
+        </div>
+      </section>
+
+      <Testimonials dict={dict} />
 
       <section className="section" id="services">
         <div className="container-x">
@@ -56,14 +84,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="section" id="work">
-        <div className="container-x">
-          <SectionHeading eyebrow={home.work.eyebrow} title={home.work.title} subtitle={home.work.subtitle} />
-          <div className="mt-14">
-            <WorkShowcase locale={locale} dict={dict} />
-          </div>
-        </div>
-      </section>
+      <AuditSection dict={dict} />
 
       <section className="section">
         <div className="container-x">
@@ -82,6 +103,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
+
+      <Founders dict={dict} />
 
       <section className="section">
         <div className="container-x grid gap-12 lg:grid-cols-12">

@@ -5,6 +5,7 @@ import { useId, useState, type FormEvent } from "react";
 import { WhatsAppIcon } from "@/components/icons";
 import { buttonClass } from "@/components/ui/Button";
 import type { Dictionary } from "@/content/types";
+import { track } from "@/lib/analytics";
 import { mailtoLink, whatsappLink } from "@/lib/site";
 
 type Fields = { name: string; phone: string; email: string; service: string; budget: string; message: string };
@@ -72,6 +73,7 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
     }
     if (channel === "whatsapp") {
       window.open(whatsappLink(compose()), "_blank", "noopener,noreferrer");
+      track("generate_lead", { form: "contact", method: "whatsapp" });
       setStatus("opened");
     } else {
       void sendEmail();
@@ -103,6 +105,7 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
+      track("generate_lead", { form: "contact", method: "form" });
       setStatus("emailed");
       setFields({ name: "", phone: "", email: "", service: "", budget: "", message: "" });
     } catch {

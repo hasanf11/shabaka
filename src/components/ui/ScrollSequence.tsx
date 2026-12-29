@@ -45,9 +45,10 @@ type Props = {
   frameHeader?: ReactNode;
   label: string;
   /**
-   * Download every frame right away instead of when the section gets close, and report
-   * the progress: the section gets `data-seq-loaded` / `data-seq-total` and fires a
-   * bubbling `seqprogress` event (see Preloader).
+   * Start downloading right away instead of when the section gets close, and report the
+   * progress: the section gets `data-seq-loaded` / `data-seq-total` / `data-seq-first` (the
+   * frames that are enough to start: every 8th) and fires a bubbling `seqprogress` event
+   * (see Preloader). The remaining frames follow in the background at low priority.
    */
   preload?: boolean;
   /** Shown under the canvas until the first frame is drawn (and without JavaScript). */
@@ -72,6 +73,8 @@ function frameList(set: FrameSet, saveData: boolean) {
 function loadOrder(length: number) {
   const seen = new Set<number>([0, length - 1]);
   const order = [0, length - 1];
+  /** How many of them make a first complete, coarse pass. */
+  let first = length;
   for (let stride = 16; stride >= 1; stride = Math.floor(stride / 2)) {
     for (let i = 0; i < length; i += stride) {
       if (!seen.has(i)) {
@@ -79,9 +82,10 @@ function loadOrder(length: number) {
         order.push(i);
       }
     }
+    if (stride === 8) first = order.length;
     if (stride === 1) break;
   }
-  return order;
+  return { order, first };
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -116,7 +120,9 @@ export function ScrollSequence({
     if (!section || !canvas || !ctx) return;
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    // on a slow connection or with data saving on: half the frames, never the sharp set
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const saveData = Boolean(connection?.saveData) || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
     const mq = mobile ? matchMedia(mobileQuery) : null;
     const overlays = [...section.querySelectorAll<HTMLElement>("[data-seq-from]")].map((el) => ({
       el,
@@ -316,22 +322,25 @@ export function ScrollSequence({
       // the frame on the canvas stays there until a new one is ready
       for (const i of [...bitmaps.keys()]) evict(i);
       decoding.clear();
-      const queue = loadOrder(list.length);
+      const { order: queue, first } = loadOrder(list.length);
       const total = list.length;
       let active = 0;
       let done = 0;
       const report = () => {
         section!.dataset.seqLoaded = String(done);
         section!.dataset.seqTotal = String(total);
+        section!.dataset.seqFirst = String(first);
         section!.dispatchEvent(new CustomEvent("seqprogress", { bubbles: true, detail: { loaded: done, total } }));
       };
       report();
       const next = () => {
-        while (!disposed && gen === generation && active < 6 && queue.length) {
+        // the first pass is quick; after it, fewer downloads at a time leave room for the page
+        while (!disposed && gen === generation && active < (total - queue.length < first ? 6 : 4) && queue.length) {
+          const opening = total - queue.length < (preload ? first : 2);
           const i = queue.shift()!;
           active++;
           // after the first frames, never compete with the page's own images and scripts
-          const priority: RequestPriority = preload || queue.length >= list.length - 2 ? "auto" : "low";
+          const priority: RequestPriority = opening ? "auto" : "low";
           fetch(frameUrl(folder, list[i]), { priority })
             .then((r) => (r.ok ? r.blob() : null))
             .catch(() => null)
