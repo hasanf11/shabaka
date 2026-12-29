@@ -30,6 +30,7 @@ ap.add_argument("--frames", default="")
 ap.add_argument("--frame", type=int, default=0)
 ap.add_argument("--samples", type=int, default=48)
 ap.add_argument("--scale", type=float, default=1.0)
+ap.add_argument("--half", action="store_true", help="render the moment halfway to the next frame instead (0012h.png)")
 ap.add_argument("--save", default="")
 args = ap.parse_args(argv)
 
@@ -579,7 +580,8 @@ if MOBILE:
 else:
     r.resolution_x, r.resolution_y = 2560, 1440
 r.filter_size = 1.2  # a little crisper than the default 1.5 px pixel filter
-r.resolution_percentage = int(100 * args.scale)
+r.resolution_x, r.resolution_y = round(r.resolution_x * args.scale), round(r.resolution_y * args.scale)
+r.resolution_percentage = 100
 r.image_settings.file_format = "PNG"
 r.image_settings.color_depth = "8"
 
@@ -598,10 +600,10 @@ elif args.frames:
 else:
     frames = list(range(1, N + 1))
 for fr in frames:
-    path = os.path.join(args.out, f"{fr:04d}.png")
+    path = os.path.join(args.out, f"{fr:04d}{'h' if args.half else ''}.png")
     if os.path.exists(path):
         continue
-    scene.frame_set(fr)
+    scene.frame_set(fr, subframe=0.5 if args.half else 0.0)
     r.filepath = path
     bpy.ops.render.render(write_still=True)
     print("rendered", path, flush=True)

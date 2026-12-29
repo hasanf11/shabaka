@@ -18,7 +18,7 @@ export function ProjectExperience({ project }: { project: Project }) {
 
   return (
     <div id="experience" className="relative scroll-mt-[var(--header-h)]">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[20vh] h-[60vh] bg-[radial-gradient(closest-side,rgb(26_143_224/0.18),transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[20vh] h-[60vh] bg-[radial-gradient(closest-side,rgb(125_143_168/0.18),transparent)]" />
       <div className="container-x relative pt-8 md:pt-16">
         <SectionHeading eyebrow={exp.eyebrow} title={exp.title} subtitle={exp.text} />
       </div>
@@ -29,7 +29,7 @@ export function ProjectExperience({ project }: { project: Project }) {
         mobileQuery="(max-width: 767px)"
         className="h-[420vh]"
         stageClassName="flex flex-col items-center justify-center gap-5 px-4 pt-[var(--header-h)]"
-        frameClassName="relative aspect-[390/844] h-[min(70svh,152vw)] overflow-hidden rounded-[2.4rem] border border-brand-200/20 bg-ink-950 p-[2.6%] shadow-[0_50px_100px_-30px_rgb(0_0_0/0.85),0_0_0_1px_rgb(150_214_255/0.05),0_0_120px_-20px_rgb(47_169_245/0.35)] md:aspect-auto md:h-auto md:w-[min(92vw,calc((100svh-15rem)*1.6),1180px)] md:rounded-[14px] md:border-brand-200/15 md:p-0"
+        frameClassName="relative aspect-[390/844] h-[min(70svh,152vw)] overflow-hidden rounded-[2.4rem] border border-brand-200/20 bg-ink-950 p-[2.6%] shadow-[0_50px_100px_-30px_rgb(0_0_0/0.85),0_0_0_1px_rgb(211_220_232/0.05),0_0_120px_-20px_rgb(174_188_207/0.35)] md:aspect-auto md:h-auto md:w-[min(92vw,calc((100svh-15rem)*1.6),1180px)] md:rounded-[14px] md:border-brand-200/15 md:p-0"
         frameHeader={
           <div className="max-md:hidden">
             <BrowserBar host={project.host} />
@@ -49,7 +49,7 @@ export function ProjectExperience({ project }: { project: Project }) {
             {exp.hint}
           </span>
           <span aria-hidden="true" className="h-px flex-1 overflow-hidden bg-brand-200/10">
-            <span data-seq-bar className="block h-full origin-left scale-x-0 bg-gradient-to-r from-brand-400 to-glow rtl:origin-right" />
+            <span data-seq-bar className="block h-full origin-left scale-x-0 bg-silver-100 rtl:origin-right" />
           </span>
           <span className="shrink-0 max-sm:hidden">{exp.caption}</span>
         </div>

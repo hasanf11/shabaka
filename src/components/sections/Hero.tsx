@@ -28,11 +28,11 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-glow opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-glow" />
             </span>
-            <ShinyText text={hero.eyebrow} color="#96d6ff" shineColor="#ffffff" speed={3} className="text-xs font-medium tracking-wide sm:text-sm" />
+            <ShinyText text={hero.eyebrow} color="#d3dce8" shineColor="#ffffff" speed={3} className="text-xs font-medium tracking-wide sm:text-sm" />
           </div>
 
           <h1 className="hero-in [--d:80ms] mt-6 font-display text-[2.35rem] leading-[1.08] font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.6rem] rtl:leading-[1.3] rtl:tracking-normal">
-            {hero.titleLead} <span className="text-gradient">{hero.titleAccent}</span>
+            {hero.titleLead} {hero.titleAccent}
           </h1>
 
           <div className="hero-in [--d:160ms] mt-6 flex items-center gap-3 font-display text-lg text-silver-200 sm:text-xl">

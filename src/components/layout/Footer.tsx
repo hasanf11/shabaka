@@ -30,7 +30,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-brand-200/10 bg-ink-950/60">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#2fa9f5,#48e3fa,#2fa9f5,transparent)] opacity-70" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#aebccf,#eef3f9,#aebccf,transparent)] opacity-70" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] max-w-full -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl" />
 
       <div className="container-x relative grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12 md:py-20">

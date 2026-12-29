@@ -24,12 +24,12 @@ export function ServicesGrid({ locale, dict }: { locale: Locale; dict: Dictionar
                 style={
                   {
                     "--spotlight-card-surface": "rgb(13 35 71 / 0.55)",
-                    "--spotlight-card-border": "rgb(150 214 255 / 0.12)",
+                    "--spotlight-card-border": "rgb(211 220 232 / 0.12)",
                   } as CSSProperties
                 }
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand-200/15 bg-[linear-gradient(180deg,rgb(47_169_245/0.25),rgb(18_112_187/0.1))] text-brand-200">
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand-200/15 bg-ink-700 text-white">
                     <Icon name={service.icon} className="size-6" strokeWidth={1.6} />
                   </span>
                 </div>

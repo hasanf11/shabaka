@@ -16,9 +16,9 @@ export function Expertise({ locale, dict }: { locale: Locale; dict: Dictionary }
             href={localePath(locale, item.href)}
             className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-200/15 bg-[linear-gradient(180deg,rgb(20_48_96/0.55),rgb(7_22_48/0.6))] p-7 transition-colors duration-500 hover:border-brand-300/40 sm:p-8"
           >
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#48e3fa,transparent)] opacity-60" />
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#eef3f9,transparent)] opacity-60" />
             {item.icon ? (
-              <span className="inline-flex size-13 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#2fa9f5,#1270bb)] text-white shadow-[0_12px_30px_-10px_rgb(47_169_245/0.8)]">
+              <span className="inline-flex size-13 items-center justify-center rounded-2xl border border-brand-200/15 bg-ink-700 text-white">
                 <Icon name={item.icon} className="size-6" strokeWidth={1.7} />
               </span>
             ) : null}

@@ -8,16 +8,17 @@
   --color-ink-700: #143060;
   --color-ink-600: #1d3f78;
 
-  --color-brand-50: #e8f6ff;
-  --color-brand-100: #c9eaff;
-  --color-brand-200: #96d6ff;
-  --color-brand-300: #5ec0ff;
-  --color-brand-400: #2fa9f5;
-  --color-brand-500: #1a8fe0;
-  --color-brand-600: #1270bb;
-  --color-brand-700: #0f5794;
+  /* accents: the silver of the logo's web. Blue belongs to the logo itself, not to the page */
+  --color-brand-50: #f7f9fc;
+  --color-brand-100: #e9eef5;
+  --color-brand-200: #d3dce8;
+  --color-brand-300: #c2cddb;
+  --color-brand-400: #aebccf;
+  --color-brand-500: #7d8fa8;
+  --color-brand-600: #5f7190;
+  --color-brand-700: #465672;
 
-  --color-glow: #48e3fa;
+  --color-glow: #eef3f9;
   --color-silver-50: #f4f7fb;
   --color-silver-100: #e4eaf2;
   --color-silver-200: #c8d2df;
@@ -98,8 +99,8 @@ body {
   min-height: 100dvh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(1200px 600px at 85% -10%, rgb(26 143 224 / 0.16), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgb(72 227 250 / 0.07), transparent 60%);
+    radial-gradient(1200px 600px at 85% -10%, rgb(125 143 168 / 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgb(238 243 249 / 0.07), transparent 60%);
   background-repeat: no-repeat;
   color: var(--color-silver-100);
   font-family: var(--font-sans);
@@ -131,7 +132,7 @@ p {
 }
 
 ::selection {
-  background: rgb(47 169 245 / 0.35);
+  background: rgb(174 188 207 / 0.35);
   color: #fff;
 }
 
@@ -174,13 +175,6 @@ p {
     }
   }
 
-  .text-gradient {
-    background-image: linear-gradient(100deg, #ffffff 0%, #c8d2df 30%, #5ec0ff 65%, #48e3fa 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   .text-silver {
     background-image: linear-gradient(180deg, #ffffff 0%, #e4eaf2 45%, #a3b2c6 100%);
     -webkit-background-clip: text;
@@ -190,19 +184,19 @@ p {
 
   .glass {
     background: linear-gradient(180deg, rgb(20 48 96 / 0.45), rgb(10 28 58 / 0.55));
-    border: 1px solid rgb(150 214 255 / 0.1);
+    border: 1px solid rgb(211 220 232 / 0.1);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 
   .hairline {
-    border-color: rgb(150 214 255 / 0.1);
+    border-color: rgb(211 220 232 / 0.1);
   }
 
   .grid-bg {
     background-image:
-      linear-gradient(to right, rgb(150 214 255 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(150 214 255 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(211 220 232 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(211 220 232 / 0.06) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 

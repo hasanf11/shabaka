@@ -27,7 +27,7 @@ export function WorkShowcase({ locale, dict, kind }: { locale: Locale; dict: Dic
                     height="auto"
                     background="transparent"
                     borderRadius="14px"
-                    glareColor="#c9eaff"
+                    glareColor="#ffffff"
                     glareOpacity={0.25}
                     className="w-full transition-transform duration-700 ease-out-expo group-hover:-translate-y-1"
                   >
@@ -41,8 +41,8 @@ export function WorkShowcase({ locale, dict, kind }: { locale: Locale; dict: Dic
               <div className="relative flex flex-col items-start lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   {project.badge ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-glow/40 bg-glow/10 px-3 py-1 font-medium text-glow shadow-[0_0_24px_-6px_rgb(72_227_250/0.6)]">
-                      <span className="size-1.5 rounded-full bg-glow shadow-[0_0_8px_2px_rgb(72_227_250/0.7)]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-glow/40 bg-glow/10 px-3 py-1 font-medium text-glow shadow-[0_0_24px_-6px_rgb(238_243_249/0.6)]">
+                      <span className="size-1.5 rounded-full bg-glow shadow-[0_0_8px_2px_rgb(238_243_249/0.7)]" aria-hidden="true" />
                       {project.badge}
                     </span>
                   ) : null}

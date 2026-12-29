@@ -26,7 +26,7 @@ function Channel({ href, icon, label, value, external }: { href: string; icon: R
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="group flex items-center gap-4 rounded-2xl border border-brand-200/10 bg-ink-850/50 p-4 transition-colors hover:border-brand-300/35 hover:bg-ink-800/60"
     >
-      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(180deg,rgb(47_169_245/0.3),rgb(18_112_187/0.15))] text-brand-100">{icon}</span>
+      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl border border-brand-200/15 bg-ink-700 text-white">{icon}</span>
       <span className="min-w-0">
         <span className="block text-xs text-silver-400">{label}</span>
         <span className="block truncate font-medium text-white" dir="ltr">

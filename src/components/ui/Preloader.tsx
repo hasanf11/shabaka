@@ -144,18 +144,12 @@ export function Preloader({
             viewBox="0 0 100 100"
             className="absolute inset-[2%] size-[96%] -rotate-90 overflow-visible"
           >
-            <defs>
-              <linearGradient id="preloader-ring" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#48e3fa" />
-                <stop offset="100%" stopColor="#2fa9f5" />
-              </linearGradient>
-            </defs>
             <circle
               cx="50"
               cy="50"
               r="50"
               fill="none"
-              stroke="rgb(150 214 255 / 0.08)"
+              stroke="rgb(211 220 232 / 0.08)"
               strokeWidth="0.7"
             />
             <circle
@@ -164,13 +158,13 @@ export function Preloader({
               cy="50"
               r="50"
               fill="none"
-              stroke="url(#preloader-ring)"
+              stroke="#f4f7fb"
               strokeWidth="1.1"
               strokeLinecap="round"
               pathLength={100}
               strokeDasharray="100 100"
               strokeDashoffset="100"
-              className="[filter:drop-shadow(0_0_4px_rgb(72_227_250/0.8))]"
+              className="[filter:drop-shadow(0_0_4px_rgb(238_243_249/0.8))]"
             />
           </svg>
         </Orbit>

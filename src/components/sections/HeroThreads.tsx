@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 const WebThreads = dynamic(() => import("@/components/reactbits/WebThreads"), { ssr: false });
 
 /**
- * React Bits WebThreads background, tuned to the Shabaka logo colors. Phones get a still
+ * React Bits WebThreads background, in the silver of the Shabaka logo. Phones get a still
  * picture of it: drawing it live there costs battery and smoothness for little effect.
  */
 export function HeroThreads({ className = "", intensity = 1 }: { className?: string; intensity?: number }) {
@@ -40,11 +40,11 @@ export function HeroThreads({ className = "", intensity = 1 }: { className?: str
 
   return (
     <div aria-hidden="true" className={`pointer-events-none ${className}`}>
-      <div className="absolute inset-0 bg-[url(/threads-mobile.webp)] bg-cover bg-top bg-no-repeat md:hidden" />
+      <div className="absolute inset-0 bg-[url(/threads-silver-mobile.webp)] bg-cover bg-top bg-no-repeat md:hidden" />
       {live && (
         <WebThreads
-          colors={["#1270bb", "#2fa9f5", "#48e3fa", "#96d6ff"]}
-          coreColor="#e8f6ff"
+          colors={["#5f7190", "#7d8fa8", "#c8d2df", "#e4eaf2"]}
+          coreColor="#f4f7fb"
           threadCount={7}
           speed={0.12}
           frequency={4}
