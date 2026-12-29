@@ -14,7 +14,7 @@ const o=variant==='mobile'?{viewport:{width:390,height:844},deviceScaleFactor:2,
 const c=await b.newContext({...o,locale:'en-US'});const p=await c.newPage();
 await p.addInitScript(()=>{
  const rAF=window.requestAnimationFrame.bind(window),cAF=window.cancelAnimationFrame.bind(window),pn=performance.now.bind(performance),dn=Date.now.bind(Date);
- let on=false,off=0,t=0,d0=0,q=new Map(),id=1e9;window.__skip=false;
+ let on=false,t=0,d0=0,q=new Map(),id=1e9;window.__skip=false;
  performance.now=()=>on?t:pn();Date.now=()=>on?Math.round(d0+t):dn();
  window.requestAnimationFrame=f=>{if(!on)return rAF(ts=>f(on?t:ts));q.set(++id,f);return id};window.cancelAnimationFrame=i=>q.delete(i)||cAF(i);
  window.__freeze=()=>{t=pn();d0=dn()-t;on=true};
@@ -28,7 +28,7 @@ await p.evaluate(()=>{const x=[...document.querySelectorAll('button')].find(b=>/
 const s=await p.evaluate(()=>{const s=[...document.querySelectorAll('section')].find(s=>/empty plot/.test(s.getAttribute('aria-label')||''));return{top:s.getBoundingClientRect().top+scrollY,h:s.offsetHeight}});console.log(variant,s);
 await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(300);await p.evaluate(()=>window.__tick(400));
 const list=only?only.split(',').map(Number):[...Array(N).keys()].map(i=>i+1).filter(i=>variant!=='mobile'||i%2===1||i===N);
-let prev=-1;for(const k of list){const f=`${out}/${String(k).padStart(4,'0')}.png`;const t0=Date.now();
+for(const k of list){const f=`${out}/${String(k).padStart(4,'0')}.png`;const t0=Date.now();
  await p.evaluate(y=>scrollTo(0,y),Math.round(s.top+(s.h-o.viewport.height)*(k-1)/(N-1)));await p.waitForTimeout(60);
  await p.evaluate(n=>window.__tick(n),only?300:(variant==='mobile'?60:40));await p.waitForTimeout(750);await p.evaluate(()=>window.__tick(1));await p.waitForTimeout(150);await p.evaluate(()=>window.__tick(1));await p.waitForTimeout(100);await p.screenshot({path:f,timeout:60000});
  if(only||k%20<2)console.log(variant,k,Date.now()-t0,'ms dpr',await p.evaluate(()=>document.querySelector('canvas').width))}
