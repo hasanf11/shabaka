@@ -459,6 +459,38 @@ export const en: Dictionary = {
   },
   projects: [
     {
+      slug: "kem-engineering",
+      kind: "client",
+      name: "KEM Engineering",
+      host: "KEM Engineering",
+      status: "Launching soon",
+      category: "Website and client tools",
+      type: "MEP engineering company website",
+      badge: "3D scroll experience",
+      summary: "A new website for KEM Engineering, an MEP engineering company in Beirut, that goes beyond a brochure: a tower rises in a 3D city as visitors scroll, then they explore projects, use calculators and send complete project requests. In English, Arabic and French.",
+      metaDescription: "KEM Engineering website by Shabaka, launching soon: a scroll-driven 3D city, interactive 3D case studies, cost calculators, project requests, a client portal and an admin dashboard, in English, Arabic and French.",
+      challenge:
+        "KEM works with developers, architects and contractors in Lebanon and abroad. It needed a website that presents its engineering projects properly, explains technical services in plain words, and helps clients send the right information from the first contact, in three languages.",
+      solution:
+        "We designed and built a complete new website with tools around it. The home page opens on a 3D city: as visitors scroll, a tower is built floor by floor, its walls turn see-through and the systems KEM designs appear one by one. Project pages combine photos, film and interactive 3D case studies. Clients can estimate design fees and construction costs, send a project brief with files, and use a private portal. KEM's team manages projects, articles and requests from its own admin dashboard. The new site is being prepared for its public launch.",
+      highlights: ["3D city that follows the scroll", "Fee and cost calculators", "Client portal and admin", "English, Arabic and French"],
+      experience: {
+        eyebrow: "The 3D experience",
+        title: "Build the tower, right here",
+        text: "This is the real scroll journey from the new KEM Engineering website, recorded frame by frame. Scroll down: night falls on the city, the tower rises floor by floor, and its walls turn see-through to show the systems inside.",
+        hint: "Scroll to build",
+        caption: "Recorded from the finished website, before its public launch.",
+      },
+      features: [
+        { icon: "layers", title: "Engineering you can see", text: "A 3D story shows what KEM does inside a building, so a developer or owner understands it without reading technical drawings." },
+        { icon: "building", title: "Projects that explain themselves", text: "Photos, film and interactive 3D case studies show what the team did on each building." },
+        { icon: "calculator", title: "Calculators for clients", text: "Clients get a first estimate of design fees and construction costs before they call." },
+        { icon: "clipboard", title: "Better project requests", text: "Guided forms collect the project details and drawings, so the first conversation starts prepared." },
+        { icon: "dashboard", title: "Portal and admin dashboard", text: "Clients follow their work in a private portal, while the team manages content and requests in one place." },
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Payload CMS", "Supabase", "React Three Fiber"],
+    },
+    {
       slug: "mwm-interior",
       kind: "client",
       name: "MWM Interior Design",
@@ -507,30 +539,6 @@ export const en: Dictionary = {
         { icon: "languages", title: "Two languages", text: "Arabic and English, so the message reaches the whole region." },
       ],
       stack: ["React", "Vite", "Three.js", "Responsive design"],
-    },
-    {
-      slug: "kem-engineering",
-      kind: "client",
-      name: "KEM Engineering",
-      host: "KEM Engineering",
-      status: "Launching soon",
-      category: "Website and client tools",
-      type: "MEP engineering company website",
-      badge: "Custom development",
-      summary: "A new website for KEM Engineering, an MEP engineering company in Beirut, that goes beyond a brochure: visitors explore projects, use calculators and send complete project requests. In English, Arabic and French.",
-      metaDescription: "KEM Engineering website designed and developed by Shabaka, launching soon: project portfolio, interactive 3D case studies, cost calculators, project requests, a client portal and an admin dashboard, in English, Arabic and French.",
-      challenge:
-        "KEM works with developers, architects and contractors in Lebanon and abroad. It needed a website that presents its engineering projects properly, explains technical services in plain words, and helps clients send the right information from the first contact, in three languages.",
-      solution:
-        "We designed and built a complete new website with tools around it. Project pages combine photos, film and interactive 3D case studies. Clients can estimate design fees and construction costs, send a project brief with files, and use a private portal. KEM's team manages projects, articles and requests from its own admin dashboard. The new site is being prepared for its public launch.",
-      highlights: ["Interactive 3D case studies", "Fee and cost calculators", "Client portal and admin", "English, Arabic and French"],
-      features: [
-        { icon: "building", title: "Projects that explain themselves", text: "Photos, film and interactive 3D case studies show what the team did on each building." },
-        { icon: "calculator", title: "Calculators for clients", text: "Clients get a first estimate of design fees and construction costs before they call." },
-        { icon: "clipboard", title: "Better project requests", text: "Guided forms collect the project details and drawings, so the first conversation starts prepared." },
-        { icon: "dashboard", title: "Portal and admin dashboard", text: "Clients follow their work in a private portal, while the team manages content and requests in one place." },
-      ],
-      stack: ["Next.js", "React", "TypeScript", "Payload CMS", "Supabase", "React Three Fiber"],
     },
     {
       slug: "arz",

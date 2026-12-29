@@ -9,6 +9,7 @@ The 3D scroll sections are frame sequences played on a `<canvas>` as the visitor
 |---|---|---|---|
 | `shabaka-v3` | Home page, after the hero | Blender (Cycles): `scene.py` | 150 desktop (1600×900, and 2560×1440 in `desktop-hd`), 76 phone (1080×1920) |
 | `mwm-interior-v2` | MWM Interior case study | Recorded from the live site: `capture.mjs` | 120 desktop (1600×1000), 61 phone (780×1688) |
+| `kem-engineering-v2` | KEM Engineering case study | Recorded from the finished site: `capture-kem.mjs` | 120 desktop (1600×1000), 61 phone (780×1688) |
 
 Wide and high-density screens (a canvas of 1760 device pixels or more) load `desktop-hd`;
 the others load the 1600 px frames.
