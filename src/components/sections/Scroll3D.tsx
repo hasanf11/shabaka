@@ -9,13 +9,13 @@ import { localePath, type Locale } from "@/lib/i18n";
 
 /** Frames rendered in Blender (Cycles): see scripts/scroll3d/scene.py. */
 const FRAMES = {
-  // 1600 px frames, or the 2560 px originals on wide and high-density screens
+  // 1600 px frames; wide and high-density screens add a 2560 px copy of every second one at rest
   desktop: {
-    src: "/scroll/shabaka-v4/desktop",
-    count: 150,
-    hd: { src: "/scroll/shabaka-v4/desktop-hd", minWidth: 1760 },
+    src: "/scroll/shabaka-v6/desktop",
+    count: 299,
+    hd: { src: "/scroll/shabaka-v6/desktop-hd", minWidth: 1760, every: 2 },
   },
-  mobile: { src: "/scroll/shabaka-v4/mobile", count: 150, step: 2 },
+  mobile: { src: "/scroll/shabaka-v6/mobile", count: 150 },
 };
 
 /**

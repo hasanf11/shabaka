@@ -1,5 +1,5 @@
 """Finish rendered frames: bloom on bright areas, soft vignette, WebP encode.
-usage: post.py SRC_DIR DST_DIR [--width W] [--quality Q] [--bloom S] [--vignette V]"""
+usage: post.py SRC_DIR DST_DIR [--width W] [--quality Q] [--bloom S] [--vignette V] [--sharpen P]"""
 import argparse, glob, os
 import numpy as np
 from PIL import Image, ImageFilter
@@ -10,6 +10,7 @@ ap.add_argument("--width", type=int, default=0)
 ap.add_argument("--quality", type=int, default=72)
 ap.add_argument("--bloom", type=float, default=0.0)
 ap.add_argument("--vignette", type=float, default=0.0)
+ap.add_argument("--sharpen", type=int, default=0)  # percent, light unsharp mask
 ap.add_argument("--only", default="")
 a = ap.parse_args()
 os.makedirs(a.dst, exist_ok=True)
@@ -24,6 +25,8 @@ for f in files:
     im = Image.open(f).convert("RGB")
     if a.width and im.width != a.width:
         im = im.resize((a.width, round(im.height * a.width / im.width)), Image.LANCZOS)
+    if a.sharpen:
+        im = im.filter(ImageFilter.UnsharpMask(radius=0.7, percent=a.sharpen, threshold=0))
     if a.bloom or a.vignette:
         x = np.asarray(im).astype(np.float32) / 255.0
         if a.bloom:

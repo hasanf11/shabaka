@@ -7,8 +7,8 @@ import { useEffect, useRef, type ReactNode } from "react";
  * scene) drawn on a canvas that follows the scroll position, like a video you
  * scrub with the page.
  *
- * - Frames load only when the section gets close, coarse first (every 16th
- *   frame) then finer, so scrubbing works almost at once and sharpens quickly.
+ * - Frames load only when the section gets close, coarse first
+ *   (about 20 across the whole scroll) then finer, so scrubbing works almost at once and sharpens quickly.
  * - The picture follows the scroll on a soft spring, so a wheel notch becomes a glide.
  *   Frames are never blended: it shows as a double image on anything with text.
  * - Frames are decoded in the background, along the way from the picture on screen to
@@ -54,7 +54,7 @@ type Props = {
   /**
    * Start downloading right away instead of when the section gets close, and report the
    * progress: the section gets `data-seq-loaded` / `data-seq-total` / `data-seq-first` (the
-   * frames that are enough to start: every 8th) and fires a bubbling `seqprogress` event
+   * frames that are enough to start: about 20, or 10 on phones) and fires a bubbling `seqprogress` event
    * (see Preloader). The remaining frames follow in the background at low priority.
    */
   preload?: boolean;
@@ -76,21 +76,22 @@ function frameList(set: FrameSet, saveData: boolean) {
   return list;
 }
 
-/** Load order: first and last, then every 16th, 8th, 4th, 2nd and finally all. */
-function loadOrder(length: number) {
+/** Load order: first and last, then a coarse pass over the whole sequence, then finer ones until all are in. */
+function loadOrder(length: number, coarse: number) {
   const seen = new Set<number>([0, length - 1]);
   const order = [0, length - 1];
+  let open = 1;
+  while (length / open > coarse) open *= 2;
   /** How many of them make a first complete, coarse pass. */
   let first = length;
-  for (let stride = 16; stride >= 1; stride = Math.floor(stride / 2)) {
+  for (let stride = open * 2; stride >= 1; stride /= 2) {
     for (let i = 0; i < length; i += stride) {
       if (!seen.has(i)) {
         seen.add(i);
         order.push(i);
       }
     }
-    if (stride === 8) first = order.length;
-    if (stride === 1) break;
+    if (stride === open) first = order.length;
   }
   return { order, first };
 }
@@ -237,8 +238,8 @@ export function ScrollSequence({
           if (bm.width !== frameW || bm.height !== frameH) {
             frameW = bm.width;
             frameH = bm.height;
-            // about 110 MB of decoded frames on computers, 70 MB on phones (more stalls the GPU)
-            keep = Math.min(20, Math.max(8, Math.floor((set === mobile ? 7e7 : 1.1e8) / (frameW * frameH * 4))));
+            // about 110 MB of decoded frames on computers, 85 MB on phones (more stalls the GPU)
+            keep = Math.min(20, Math.max(8, Math.floor((set === mobile ? 8.5e7 : 1.1e8) / (frameW * frameH * 4))));
             size();
           }
           bitmaps.set(i, bm);
@@ -260,7 +261,7 @@ export function ScrollSequence({
       const from = dir > 0 ? Math.floor(pos) : Math.ceil(pos);
       const room = keep - 2;
       // a fast scroll covers more frames than can be unpacked in time: take evenly spaced ones
-      const stride = Math.max(1, Math.ceil(Math.abs(end - from) / (room - 2)), Math.ceil(Math.abs(speed) / 90));
+      const stride = Math.max(1, Math.ceil(Math.abs(end - from) / room), Math.ceil(Math.abs(speed) / 90));
       const out = new Set<number>();
       const add = (i: number) => {
         if (i >= 0 && i < list.length && out.size < keep) out.add(i);
@@ -407,7 +408,7 @@ export function ScrollSequence({
       drawn = -1;
       dropSharp();
       decoding.clear();
-      const { order: queue, first } = loadOrder(list.length);
+      const { order: queue, first } = loadOrder(list.length, set === mobile ? 10 : 20);
       const total = list.length;
       let active = 0;
       let done = 0;
